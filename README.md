@@ -3,6 +3,24 @@
 Vorschau der neuen Website für die Neumann Gerüstbau GmbH, Berlin.
 Statische Seite ohne Build: HTML, CSS, JavaScript. Die Scroll-Animation besteht aus 121 Einzelbildern in `assets/frames`.
 
+## Version 16: Seite für Profis und Großprojekte (09.12.2026, lokal, noch nicht online)
+- Auftrag aus der Besprechung beim Kunden am 08.12.2026 (Aufnahme und Abschrift in `../03_Rohdaten/Kunde_2026-12-09/`, dort auch alles Material und `ZUARBEIT_KUNDE.md` mit den noch fehlenden Angaben). Ziel: Größe zeigen, Profis überzeugen, besser als die Seite von MENKE Gerüstbau (Wettbewerber, kein Kunde).
+- Ganz oben ein Ambient Video ohne Ton aus den Drohnenflügen (Siemens Turm 2026, Blick über Berlin, Allee der Kosmonauten 2023), 28 s Schleife mit weichen Blenden, startet sofort. Beim Scrollen blendet es in die Scroll Animation über. Dateien `assets/hero/ambient_*` (AV1 1080p 8 MB, 1440p für große Bildschirme, H.264 Rückfall, Handy hochkant 4,7 MB), gebaut mit `../15_Hero_Video/ambient.py`. Die Bildunterschrift wechselt mit den Einstellungen (`HV_CAPS` in `js/main.js`). Der Ladebildschirm wartet auf das Video und jedes 8. Scroll Bild.
+- Neue Abschnitte auf der Startseite (Stil `css/gross.css`, Funktionen `js/gross.js`): Großprojekte mit Kennzahlen (Siemens Fluchttreppenturm 65 m, Charité Herzzentrum 35 Lagen, Senatsverwaltung MJ OPTIMA 62 m, weitere Baustellen), Kunden und Partner, System MJ OPTIMA mit dem Film des Herstellers (der Kunde darf die Filme von MJ Gerüst nutzen), Safety First mit dem Schulungsfilm der BG BAU, digitale Planung mit 3D Modell.
+- 3D Modell Charité (`js/charite3d.js`, three.js): vereinfachter Baukörper mit Fassadengerüst nach unserem Gerüststellplan (35 Lagen à 2,00 m, Felder à 2,50 m, Verankerungen, zwei Bauaufzüge, Netz), Regler für die Gerüstlage. Die Pläne der Architekten werden bewusst nicht gezeigt (Krankenhaus, fremdes Urheberrecht), nur das eigene Modell.
+- Filme von YouTube (MJ Gerüst Ortstermin zu Siemens und Senatsverwaltung) laden erst nach Klick in einem Fenster über `youtube-nocookie.com`.
+- Zahlen: nur Belegtes. Quellen: Statik zum Treppenturm, Beschreibungen der Filme von MJ Gerüst, Gerüststellplan Charité, Aussagen des Inhabers in der Besprechung (300.000 m² Gerüstmaterial, 30.000 m² Lagerplatz, 36 Jahre).
+- Menü neu: Großprojekte, System, Sicherheit, 3D Planung, Leistungen, Unternehmen, Karriere. Die Unterseiten sind über die Abschnitte und die Kacheln erreichbar.
+- Planer: Bordbretter blau mit gelbem Schriftzug NEUMANN wie auf der Baustelle (Zeichnung des Herstellers vom 02.03.2026).
+- Showroom: Unterschrift zeigt Gerüstfläche und Jahr, sobald in `js/data.js` die Felder `m` und `j` gefüllt sind.
+- Filme in Arbeit: Optima Erklärfilm in Blender (`../14_Optima_Film/`), neuer Imagefilm mit Drohnenmaterial (`../16_Imagefilm_V5/`).
+
+## Version 15: Scroll Animation scharf (26.11.2026)
+- Ursache der unscharfen, verrauschten Bilder: Die Blender Originale (2560 px PNG) wurden erst als WebP q60 auf 2240 px und daraus noch einmal als AVIF crf 41 mit Entrauschen auf 1920 px gespeichert. Doppelt verlustbehaftet, Stuck und Fenster verschwammen.
+- Neu gebaut direkt aus den Originalen mit `../12_Interaktiv/ladezeit/seq_bauen.sh` (10 Bit AVIF, tune VQ): `da` Rechner 1920 px crf 36, `ma` Handy 1280 px crf 40, WebP Rückfall `d` und `m`. Standbilder (Stadt, alt, neu, Gerüst) in voller Auflösung. Alte AVIF als Sicherung in `../12_Interaktiv/ladezeit/seq_alt_v11/`.
+- Scharfe Stufe `dh` (2560 px crf 30): auf großen und Retina Bildschirmen (Zeichenfläche breiter als 2050 px) lädt die Seite das scharfe Bild, sobald man 140 ms stehen bleibt, plus 6 Nachbarn in jede Richtung. Höchstens 24 scharfe Bilder im Speicher (`HQ` in `js/main.js`, Schalter `hq` in `js/frames.js`).
+- Banner am Gerüst in der Animation jetzt gelb mit schwarzem Logo (`08_Blender/banner_gelb.png`, Gerüst Ebene neu gerendert nach `08_Blender/render3d/fg4`, Konfiguration `config3d_fg4.json`).
+
 ## Version 14: Korrekturen des Kunden (26.11.2026)
 - Quelle: `/Volumes/AI AGENT/TRANSFER/Neumann Baugerüst/Neumann.pages` plus Ordner `Baustellen/` (18 aktuelle Baustellen, je eine Ansicht gewählt).
 - CI Gelb statt Blau auf allen Seiten: `--blue` heißt weiter so, ist aber `#FACE00`, auf gelben Flächen dunkle Schrift (`--on-blue`, Override Blöcke am Ende von `style.css` und `unterseiten.css`). Auch Drahtmodell und Logo Skulptur (`scene3d.js`), Konfigurator (Stiel, Hervorhebung, Filmschilder), Favicon.

@@ -14,42 +14,78 @@ var Z0=0.012, Z1=0.2, A1=0.5, B1=0.66, C1=0.95; // Startansicht, Anflug von oben
 var phases=$$('.phases li').map(function(el){return{el:el,a:+el.dataset.a,b:+el.dataset.b,hero:el.classList.contains('is-hero')}});
 var hero=$('.hero'), meterNum=$('#meterNum'), meterBar=$('#meterBar'), meterPct=$('#meterPct'), cue=$('#scrollcue'), loader=$('#loader'), loaderBar=$('#loader i'), nav=$('#nav');
 var V='?v='+F.v, cur=0, target=0, needs=true;
-function set(prefix,n){return{p:prefix,len:n,img:new Array(n),ok:new Array(n),n:0}}
+function set(prefix,n){return{p:prefix,len:n,img:new Array(n),ok:new Array(n),n:0,hq:[],hqOk:[]}}
 var NA=F.aframes, AF=set('a',NA), ND=F.dframes, B=set('b',N), Dn=set('d',ND), plateOld=new Image(), plateNew=new Image(), over=new Image(), statics=0;
 var city=new Image(), cityOk=false, live=false;
 // Bildformat: AVIF (ein Drittel der Größe), sonst die alten WebP Bilder
 var avif=null;(function(){var t=new Image();t.onload=function(){avif=t.width>0};t.onerror=function(){avif=false};
   t.src='data:image/avif;base64,AAAAIGZ0eXBhdmlmAAAAAGF2aWZtaWYxbWlhZk1BMUIAAADybWV0YQAAAAAAAAAoaGRscgAAAAAAAAAAcGljdAAAAAAAAAAAAAAAAGxpYmF2aWYAAAAADnBpdG0AAAAAAAEAAAAeaWxvYwAAAABEAAABAAEAAAABAAABGgAAAB0AAAAoaWluZgAAAAAAAQAAABppbmZlAgAAAAABAABhdjAxQ29sb3IAAAAAamlwcnAAAABLaXBjbwAAABRpc3BlAAAAAAAAAAIAAAACAAAAEHBpeGkAAAAAAwgICAAAAAxhdjFDgQ0MAAAAABNjb2xybmNseAACAAIAAYAAAAAXaXBtYQAAAAAAAAABAAEEAQKDBAAAACVtZGF0EgAKCBgANogQEAwgMg8f8D///8WfhwB8+ErK42A='})();
 function frameUrl(S,i){var n=S.p+'_'+pad(i+1,3);return avif&&F.avif?'assets/seq/'+dir+'a/'+n+'.avif'+V:'assets/seq/'+dir+'/'+n+'.webp'+V}
+// Scharfe Stufe: auf großen Bildschirmen (Retina, 4K) lädt rund um die aktuelle Stelle zusätzlich das 2560 px Bild.
+// Beim Scrollen sieht man die schnelle Stufe. Bleibt man kurz stehen (140 ms), laden das Bild und seine Nachbarn scharf. Höchstens 24 scharfe Bilder im Speicher.
+var HQ={c:null,ci:0,act:0,max:24,win:6,tm:0};
+function hqOn(){return revealed&&F.hq&&avif&&!mobile.matches&&canvas.width>2050}
+function hqWant(S,i){if(!hqOn())return;HQ.c=S;HQ.ci=i;hqLater()}
+function hqLater(){clearTimeout(HQ.tm);HQ.tm=setTimeout(hqPump,140)}
+function hqPump(){var S=HQ.c;if(!S)return;var lim=queue.length?2:4;
+  for(var d=0;d<=HQ.win&&HQ.act<lim;d++){for(var sg=0;sg<2&&HQ.act<lim;sg++){var k=HQ.ci+(sg?-d:d);if(k<0||k>=S.len||S.hq[k])continue;
+    (function(S,k){var im=new Image();S.hq[k]=im;HQ.act++;
+      var ok=function(){HQ.act--;if(S.hq[k]!==im)return hqLater();S.hqOk[k]=true;if(HQ.c===S&&Math.abs(k-HQ.ci)<2)needs=true;hqTrim();hqLater()};
+      im.src='assets/seq/dh/'+S.p+'_'+pad(k+1,3)+'.avif'+V;
+      if(im.decode)im.decode().then(ok,function(){HQ.act--;hqLater()});else{im.onload=ok;im.onerror=function(){HQ.act--;hqLater()}}
+    })(S,k)}}
+}
+function hqTrim(){var all=[];SEQS.forEach(function(S){for(var k=0;k<S.len;k++)if(S.hqOk[k])all.push([S,k])});if(all.length<=HQ.max)return;
+  var dist=function(e){return e[0]===HQ.c?Math.abs(e[1]-HQ.ci):1e6+e[1]};all.sort(function(a,b){return dist(b)-dist(a)});
+  for(var j=0;j<all.length-HQ.max;j++){var S=all[j][0],k=all[j][1];S.hq[k]=null;S.hqOk[k]=false}}
+function pick(S,i){hqWant(S,i);return S.hqOk[i]?S.hq[i]:S.img[i]}
 // Reihenfolge grob nach fein über alle drei Abschnitte: erst jedes 16. Bild, dann jedes 8. usw. So gibt es überall früh ein Bild.
 var SEQS=[AF,B,Dn], queue=[], seen=[{},{},{}];
 [16,8,4,2,1].forEach(function(st){SEQS.forEach(function(S,k){for(var i=0;i<S.len;i+=st){if(!seen[k][i]){seen[k][i]=1;queue.push([S,i])}}if(!seen[k][S.len-1]){seen[k][S.len-1]=1;queue.push([S,S.len-1])}})});
 var isCrit=function(S,i,st){return i%st===0||i===S.len-1};
-var need={2:0,4:0},have={2:0,4:0};SEQS.forEach(function(S){for(var i=0;i<S.len;i++){if(isCrit(S,i,2))need[2]++;if(isCrit(S,i,4))need[4]++}});
-// Ladebildschirm wartet auf Startbild, Tafeln, Verkehr, Schrift und jedes 4. Scroll Bild. Der Rest lädt danach in Scroll Reihenfolge.
-var extra=0, EXTRA=6, T0=performance.now(), active=0, revealed=false;
+var need={2:0,4:0,8:0},have={2:0,4:0,8:0};SEQS.forEach(function(S){for(var i=0;i<S.len;i++){if(isCrit(S,i,2))need[2]++;if(isCrit(S,i,4))need[4]++;if(isCrit(S,i,8))need[8]++}});
+// Ladebildschirm wartet auf das Startvideo, Startbild der Animation, Verkehr, Schrift und jedes 8. Scroll Bild (oben läuft zuerst das Video). Der Rest lädt danach in Scroll Reihenfolge.
+var extra=0, EXTRA=4, T0=performance.now(), active=0, revealed=false;
 var L=window.NeumannLoad||{set:function(){},finish:function(){}};
 function report(){
-  var p=(have[4]+extra)/(need[4]+EXTRA), el=performance.now()-T0;if(!revealed)L.set(p*0.999);
+  var p=(have[8]+extra)/(need[8]+EXTRA), el=performance.now()-T0;if(!revealed)L.set(p*0.999);
   if(revealed)return;
   if(p>=1||el>6000){revealed=true;L.finish();afterReveal()}
 }
 function exDone(){extra++;report()}
+/* Startvideo: Drohnenflug um den Siemens Turm. Läuft ohne Ton sofort, der Ladebildschirm wartet höchstens 3,5 s darauf. */
+var hvBox=$('#hv'), hv=$('#heroVideo'), hvDone=false, hvA=-1;
+function hvOk(){if(hvDone)return;hvDone=true;exDone()}
+if(hv&&hv.getAttribute('src')){
+  hv.addEventListener('playing',function(){hvBox.classList.add('is-play');hvOk()});hv.addEventListener('error',hvOk);
+  if(!hv.paused&&hv.readyState>2){hvBox.classList.add('is-play');hvOk()}
+  setTimeout(hvOk,3500);
+}else setTimeout(hvOk,0);
+// Bildunterschrift wechselt mit den Einstellungen des Ambient Videos (Zeiten aus ../15_Hero_Video/ambient_titel.json)
+var HV_CAPS=[{"t":0,"a":"Siemens AG, Berlin","b":"Fluchttreppenturm, 65 m"},{"t":6.6,"a":"Berlin","b":"Unser Revier seit 1990"},{"t":11.8,"a":"Allee der Kosmonauten, Berlin","b":"Neubau, rundum eingerüstet"},{"t":17.5,"a":"Allee der Kosmonauten, Berlin","b":"Fassadengerüst über alle Geschosse"},{"t":22.7,"a":"Allee der Kosmonauten, Berlin","b":"Fassadengerüst über alle Geschosse"},{"t":27.9,"a":"Siemens AG, Berlin","b":"Fluchttreppenturm, 65 m"}], hvCap=$('#hvCap'), hvCi=0;
+if(hv&&hvCap)hv.addEventListener('timeupdate',function(){var t=hv.currentTime,i=0;for(var k=0;k<HV_CAPS.length;k++)if(t>=HV_CAPS[k].t)i=k;if(i===hvCi)return;hvCi=i;var c=HV_CAPS[i];if(hvCap.querySelector('b').textContent===c.a&&hvCap.querySelector('em').textContent===c.b)return;hvCap.classList.add('is-swap');setTimeout(function(){hvCap.querySelector('b').textContent=c.a;hvCap.querySelector('em').textContent=c.b;hvCap.classList.remove('is-swap')},350)});
+function heroVideo(){
+  if(!hvBox)return;var a=clamp(1-(cur-0.006)/0.03,0,1);
+  if(a!==hvA){hvA=a;hvBox.style.opacity=a;hvBox.style.visibility=a?'':'hidden';stage.classList.toggle('is-video',a>0.5)}
+  if(!hv||!hv.getAttribute('src'))return;
+  var want=a>0&&stageOn&&!document.hidden;
+  if(want&&hv.paused){var p=hv.play();if(p&&p.catch)p.catch(function(){})}else if(!want&&!hv.paused)hv.pause();
+}
 function progress(){}
 function pump(){
   var lim=revealed?6:10;
   while(active<lim&&queue.length){(function(job){
     var S=job[0],i=job[1];active++;var im=new Image();im.decoding='async';
-    im.onload=im.onerror=function(){active--;if(im.naturalWidth&&!S.ok[i]){S.img[i]=im;S.ok[i]=true;S.n++;if(isCrit(S,i,2))have[2]++;if(isCrit(S,i,4))have[4]++}needs=true;report();pump()};
+    im.onload=im.onerror=function(){active--;if(im.naturalWidth&&!S.ok[i]){S.img[i]=im;S.ok[i]=true;S.n++;if(isCrit(S,i,2))have[2]++;if(isCrit(S,i,4))have[4]++;if(isCrit(S,i,8))have[8]++}needs=true;report();pump()};
     im.src=frameUrl(S,i);
   })(queue.shift())}
 }
 function loadStatics(){
-  [plateOld,plateNew,over].forEach(function(im){im.onload=function(){statics++;needs=true;exDone()};im.onerror=ex});
+  [plateOld,plateNew,over].forEach(function(im){im.onload=function(){statics++;needs=true};im.onerror=function(){}});
   plateOld.src='assets/seq/alt_'+dir+'.webp'+V; plateNew.src='assets/seq/neu_'+dir+'.webp'+V; over.src='assets/seq/'+dir+'/g.webp'+V;
 }
 var started=false;
-function startLoads(){if(started)return;started=true;loadStatics();loadTraffic();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(exDone,exDone);else exDone();setTimeout(report,6100);
+function startLoads(){if(started)return;started=true;loadTraffic();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(exDone,exDone);else exDone();setTimeout(report,6100);
   (function go(){if(avif===null)return setTimeout(go,10);pump()})()}
 city.onload=function(){cityOk=true;needs=true;exDone()};city.onerror=exDone;city.src='assets/seq/stadt_'+dir+'.webp'+V;
 function loadTraffic(){if(window.NeumannVerkehr&&!reduce){ // lebender Verkehr in der Startansicht
@@ -64,6 +100,7 @@ function loadLate(){ // gleich nach dem Ladebildschirm: 3D Szenen (Drahtmodell, 
 }
 // Nach dem Ladebildschirm: zuerst der Rest vom Flug von oben (dort steht man), dann 3D, dann Aufbau und Abbau, zuletzt Referenzbilder
 function afterReveal(){
+  loadStatics(); // Standbilder der Sanierung (groß, erst ab der Mitte der Animation gebraucht)
   var rank=function(j){return SEQS.indexOf(j[0])};queue.sort(function(a,b){return rank(a)-rank(b)});
   var late=setTimeout(loadLate,2500);(function w(){if(AF.n>=AF.len){clearTimeout(late);loadLate()}else if(!loadLate.done)setTimeout(w,200)})();
   pump();
@@ -97,11 +134,11 @@ function render(){
     }
     var u=Math.max(0,(fp-Z0)/(Z1-Z0)),ai=nearest(AF,Math.round(u*(NA-1)));
     if(ai<0){if(cityOk)draw(city,fa);return{lv:0,ph:'a',i:0}}
-    draw(AF.img[ai],fa+(F.focus-fa)*Math.pow(ai/(NA-1),3));return{lv:0,ph:'a',i:ai};
+    draw(pick(AF,ai),fa+(F.focus-fa)*Math.pow(ai/(NA-1),3));return{lv:0,ph:'a',i:ai};
   }
   if(fp<A1||statics<3&&fp<B1){ // Aufbau mit Kamerafahrt
     var bi=nearest(B,Math.round(Math.min(1,(fp-Z1)/(A1-Z1))*(N-1)));if(bi<0)return null;
-    draw(B.img[bi]);return{lv:bi/(N-1)*F.levels,ph:'b',i:bi};
+    draw(pick(B,bi));return{lv:bi/(N-1)*F.levels,ph:'b',i:bi};
   }
   if(fp<B1&&statics===3){ // Standzeit: Sanierung von oben nach unten mit harter Kante
     var w=clamp((fp-A1)/(B1-A1)*1.15-0.08,0,1);
@@ -112,7 +149,7 @@ function render(){
   }
   var t=clamp((fp-B1)/(C1-B1),0,1), di=nearest(Dn,Math.round((1-t)*(ND-1)));
   if(di<0){var b2=nearest(B,N-1);if(b2>=0)draw(B.img[b2]);return{lv:F.levels,ph:'s',i:-1}}
-  draw(Dn.img[di]);var bf=Math.min(N-1,di*2);return{lv:bf/(N-1)*F.levels,ph:t<1?'d':'e',i:bf};
+  draw(pick(Dn,di));var bf=Math.min(N-1,di*2);return{lv:bf/(N-1)*F.levels,ph:t<1?'d':'e',i:bf};
 }
 var lastFp=-1, stageOn=true;
 function onScroll(){
@@ -132,7 +169,8 @@ function onScroll(){
 }
 function tick(){
   var d=target-cur;if(Math.abs(d)>0.0004){cur+=d*(reduce?1:0.16);needs=true}else if(cur!==target){cur=target;needs=true}
-  if(live&&cur<Z0&&stageOn)needs=true;
+  heroVideo();
+  if(live&&cur<Z0&&stageOn&&hvA<1)needs=true;
   if(needs){needs=false;var st=render();
     if(st){if(window.NeumannSound)NeumannSound.update(st.ph,st.i);var lv=st.lv;meterNum.textContent=pad(Math.round(lv),2);
       if(mobile.matches){meterBar.style.width=(lv/F.levels*100)+'%';meterBar.style.height=''}else{meterBar.style.height=(lv/F.levels*100)+'%';meterBar.style.width=''}
@@ -169,9 +207,9 @@ if('IntersectionObserver' in window){
 }else{$$('.reveal,.split,.reveal-clip').forEach(function(el){el.classList.add('is-in')})}
 
 function count(el){
-  var to=+el.dataset.count,from=to>1000?to-60:0,t0=null,dur=1400;
-  if(reduce){el.textContent=to;return}
-  function step(ts){if(!t0)t0=ts;var k=clamp((ts-t0)/dur,0,1);k=1-Math.pow(1-k,3);el.textContent=Math.round(from+(to-from)*k);if(k<1)requestAnimationFrame(step)}
+  var to=+el.dataset.count,from=to>9999?0:(to>1000?to-60:0),t0=null,dur=to>9999?1900:1400,fmt=function(v){return to>9999?Math.round(v).toLocaleString('de-DE'):Math.round(v)};
+  if(reduce){el.textContent=fmt(to);return}
+  function step(ts){if(!t0)t0=ts;var k=clamp((ts-t0)/dur,0,1);k=1-Math.pow(1-k,3);el.textContent=fmt(from+(to-from)*k);if(k<1)requestAnimationFrame(step)}
   requestAnimationFrame(step);
 }
 

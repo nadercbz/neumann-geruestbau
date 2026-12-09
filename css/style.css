@@ -410,10 +410,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 @media (max-width:960px){.explain{grid-template-columns:1fr;grid-template-areas:'head' 'frame' 'nav';row-gap:28px}.explain__ch{margin-top:4px}}
 
 /* ---------- Schneller Start: Startbild sofort als Hintergrund (Platzhalter inline, volles Bild mit hoher Priorität) ---------- */
-.stage{background-color:var(--ink);background-repeat:no-repeat;background-image:url("../assets/seq/stadt_d.webp?v=11"),url("data:image/webp;base64,UklGRn4CAABXRUJQVlA4IHICAADQDACdASpAACQAPtVSokyoJCMiNVv4AQAaiWQAs7QTr9f+3wEWV+ZmR9r8aasBb8yS/2snkGhLkA6vdFotjMl7jLtPEM8+Kn2MW0t3QG9vuCm6sZXdenLGDUM7a0ewIV5CxM2WJxJYB4vLP7QkUpAA/ungctb1MwPaoB4SCSIocld7fOcQ+/egNvCen2iNMFOplG5oIdnQHTjLAvo8vYKJFbccju2pIFLixYgNQarzHtimnBZh1eysjK12Q+gagYk/Rqd2GY0s18WqMciTttekwA2XEhOJ+vh3Ojgu/lAhpUAOknYR/c2uCWRR0OwJy9q/FmZhztcI97nAhRuEbU4nrJDy7JUyoH3r0QqjME95O4WIVLHrlCjbQ449EXzTvDnhEAJS9uVL5G1RNIEw9b3aYMhgPYIcqs/r7h2CSDGoVLUQgFCmoDjww2BpprV4xys9Pki2c1ospe5mXZIlrt1OhLrjmQ1UZ5H2j9rQLi5RWGyIUQHXmt7y7MdbKwESgYhY0gu4HqDSt9ldK0NRDWQufP7cU2b/sS1RRcmBJ4x6XN+gj36Xx6XFUO3BoYBa6jWgrpAi+X7+sz5ndPLy5gHn0y+7ujMnRY8THUgcKPTrkgDHaB3J1E0/vWggsykyHI+W8H9tE/o4vkgUZbSXaR9bfi+5cH+0/Gy6hPtjMtf0Wqzsg57dsXbcetLbvbyYMpFQ1TsGtKzrBmk0cQBto1keBi3Fd9xFroQvUCZAzpfnaJHLDAQmCEAIlT/1kEw2iewrQB9iguX3TB6MZMWYJJTPWxdjCy0/M2hFaYPAqutVXL6RN7K8urPw+pB4DuRBduHgAA==");background-size:cover;background-position:50% 62%}
+.stage{background-color:var(--ink)}
 #seq{opacity:0;transition:opacity .35s}
 .stage.is-drawn #seq{opacity:1}
-@media (max-width:860px){.stage{background-image:url("../assets/seq/stadt_m.webp?v=11"),url("data:image/webp;base64,UklGRoICAABXRUJQVlA4IHYCAAAwDQCdASpAACQAPtVSokyoJKMiNVv4AQAaiWQAuRfivJ0VItJ8SMj7dY01Yv31FHzjCWXPS0Kc+8lxcfA01RcoGXTWTmPQqH3OkVN6YB84nXTXNOw+eTwTbWxdDLCIW7WqH/RCRFjMXL9nTgGkZh/qekAA/ungftL1wM6vdDR80e3S6wV0uZKM4zO6AoHkq/d/VkkwobJ3/o9IHJ/opgdFfwNFiH47iUsZZC3YuiARpdcLHnjQHgR4tGhc/Al+HYoXEf+3sRP2qkR9TXiZtbQpvMYID0fep3FGcY+4+lpwfKmj+X8Ti1e5brryHeuCWSuJKwKlF1n06C5NYCIxxhQGG/7KJ9CY3tmcvcabYPD4b9gX6+ibPVpH52EvbFqj6Qb3IIdWEt8OlQthr3kFezeYrqiIfGx7JPyS4BU9qkHIukBiGzkOU0iTMKYx0I/QWGUdIbcIF0hnCqMC06xoR23TRQ2Rl9t5+imtj+jgCK6yJG7wAfuQXB2Jcwqcwmf7rsYQoDLoJPj9xHszeb/t8YF8v5YRaXE5JMn4pgZmwoSaoJUNwHl/7YDeWVcnVfCqjNPdVyZtSl8vAsCgqCKh9KDw/wi2Lwm0k+4xaVcjFu3ULw1T42PBX7YpHzqWiuHUynHHkTXp8MuuB6BBQfDd4pqD0ILVhEcjZPeC2JIUBhMZU7PcgrPLDtVPoWQ+kQviel+yvFKeaBRCRdZOnQod+BMwfpD/hdm2JymmBe0PNUFZ8KFyVAaO7Pl/VCuzMYAMKqzyahQgDpqbsKb1AyqRDSRxc8mLyK5cEpPT6TVmgjWzAW+SZt5emNHCUrqLVDwrCG+HPm+QcAA=");background-size:max(100%,78.23vh) auto;background-size:max(100%,78.23svh) auto;background-position:50% 10vh;background-position:50% 10svh}}
+
 
 /* ---------- Ladebildschirm ---------- */
 .pre{display:none}
@@ -544,3 +544,24 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 @media (max-width:900px){.nav__hire{padding-right:0}.nav__hire::before{display:none}}
 @media (max-width:620px){.hero__claim{font-size:15px;margin-top:14px}.hero__jobs{height:40px}.careers__ig{gap:14px}.careers__ig-ic{width:38px;height:38px;border-radius:11px}.careers__ig-ic::before{inset:8px}}
 @media (prefers-reduced-motion:reduce){.hero__claim{opacity:1;animation:none}}
+
+/* ---------- Startvideo: Drohnenflug um den Siemens Turm (liegt über der Scroll Animation, blendet beim Scrollen aus) ---------- */
+.hv{position:absolute;inset:0;pointer-events:none;background-color:var(--ink);background-repeat:no-repeat;background-size:cover;background-position:50% 40%;background-image:url("../assets/hero/ambient_start.webp?v=1"),url("data:image/webp;base64,UklGRhQCAABXRUJQVlA4IAgCAACwCwCdASpAACQAPwFssVArJiSirVZraWAgCUAYxvTlMFp/WYPp2y6csENz/t3sOKQnvHrF3+iQLJ/bsUUe4h22G82XaMyEqELbXOlXA05aNEMKlxGh1flOliQTkB4azUiYEfV/UmAA/iZ+TufQLZiYtJXP9Q2RUW8epk5NTleGgc/SZaQ3w0h5trs4dBjkEtnx/FKdVacpfgjhY4B6HpaAUN/XOMZTVVVkxMirIGFDyblCCg0ccth/xqHV4zHd6E3HKCuqNfdwLRswI9X2w4RZi522jPN+TsXVE5vJjxV9CNVlxYAoP0ktMLkPFnQVm5DJhD7wPhg3lfMrA7rFLgrBe71HcQtlwNg8CgmKhymUuaJEXR8VNsd3KGcn3m5uS70nQhlNj3zfxmBjDDlWO8UKZmgtov5fjhIzTdV8S6Fkcc8NOYGT+/nwOYi7j/QQsB7p7oMu/kUXQGlQJKgXebnAZVpmiJwKS2lN1jE2Jy/XOTz6cxWbo0qkjuHHoP0/oh5Om1hRARk433+52jWAmadrb1wLTw3KkgFWspv4Zb339arBcDBOcNMl9AYmyy048vB/pNCnyEY3ZnBiASfzKPEMyE2CXYUJhsVXWk9lAwQLdFBN4U1xbcSbDVhKMqYzzw0gHOB1OGWcU+BsW5LkRhGLCmF4VYZoKfiHcx7bSuHQAhSGD1KwAAAA")}
+.hv video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;opacity:0;transition:opacity .7s}
+.hv.is-play video{opacity:1}
+.hv::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,9,12,.78) 0%,rgba(8,9,12,.36) 30%,rgba(8,9,12,0) 54%),linear-gradient(180deg,rgba(8,9,12,.58) 0%,rgba(8,9,12,0) 18%,rgba(8,9,12,0) 60%,rgba(8,9,12,.74) 100%)}
+.hv__cap{position:absolute;z-index:1;right:var(--pad);bottom:128px;text-align:right;color:rgba(255,255,255,.72);font-size:10px;line-height:1.7;padding-right:14px;border-right:2px solid var(--blue)}
+.hv__cap span{display:block;color:var(--blue)}
+.hv__cap em{display:block;font-style:normal}
+.hv__cap b,.hv__cap em{transition:opacity .35s}
+.hv__cap.is-swap b,.hv__cap.is-swap em{opacity:0}
+.hv__cap b{display:block;font-family:Archivo,sans-serif;font-weight:500;font-size:17px;letter-spacing:-.01em;text-transform:none;color:#fff;line-height:1.25;margin:2px 0}
+.meter{transition:opacity .4s}
+.stage.is-video .meter{opacity:0}
+@media (max-width:860px){
+  .hv{background-image:url("../assets/hero/ambient_start_m.webp?v=1"),url("data:image/webp;base64,UklGRmICAABXRUJQVlA4IFYCAADQDACdASokAEAAPwFqsE+rJaSiLVmbaWAgCWMAyG347NBbo2iXZ3Lg4FaYZpT/AGwYU8k1lIUYzuLMv9LIEy+HGvpdCRAx0/uo9Q+Mqkk6QoPu6PUGaVGVH0akfA9WRs8tXGS5n0plfSFmkqk2GMAAy02LZiLLJ6ESHhnCoSgzGj+EtOsSDi9Z/lpfqB65bezk6l8ZulMlhvpym8Rv/KRB7rYUZxdDwmPfXlNMU+Iq/mwLm4+1bNOHtxemNdYPgHd0b0AAJETJj4NZ8YF4/xxZroxOdkAxURlL8ZBx6LxffDtAgLoCkOG8LfnaFtCgPfZN2apwj+L2KWEowB5NyuF741r9JcxlAKRWAnxf4p6gr1tjtbWYbausAtpeD6RYkFEOYU+sG3rxtK6ZO03Cgs4o1TMd1KOwe3cxZTB7v/C5ouwJkquGu+eELcBDUbEVBlPL5okCbCco37NeFI56dOanBoIq4t883aQTNdezuVIRx6NBvnrHI7W8gL13WozHHGD+hL7cwADCdh4MoCdGawXss9PqeftsoBR3ChBPQVUN79DpxipFQQMpgMmBBULplCH5evDGL1i3lQOYaRds1uUNgx80HSOMjjN+bAd+MXwbnomMejc+YVtWSj6wxARZSPlSNpHl9lDpfdMocbdkpYCwXgowJVHezxmxnskEVWUhrB5B1XpcH0Ei4IiJ2g/iBVbfw3IH7d2txbjbOcnb1xHyVMmwq+pNwLSAhk9SvbuQezmW6WM0YOi1k7Bh+8dIWRamyjPG260oK/f9KUoi/QhppWIycAAA");background-position:50% 30%}
+  .hv video{object-position:50% 30%}
+  .hv::after{background:linear-gradient(180deg,rgba(8,9,12,.8) 0%,rgba(8,9,12,0) 15%,rgba(8,9,12,0) 34%,rgba(8,9,12,.84) 58%,var(--ink) 90%)}
+  .hv__cap{top:calc(var(--nav) + 16px);right:auto;left:var(--pad);transform:none;text-align:left;padding:0 0 0 10px;border-right:0;border-left:2px solid var(--blue)}
+  .hv__cap b{font-size:14px}
+}

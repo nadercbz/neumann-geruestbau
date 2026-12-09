@@ -54,7 +54,8 @@ const TEX = {
   rasen: canvasTex(256, 256, (g, w, h) => { g.fillStyle = '#6f9a4c'; g.fillRect(0, 0, w, h); for (let i = 0; i < 5000; i++) { g.fillStyle = rnd() > 0.5 ? 'rgba(40,80,20,.35)' : 'rgba(170,210,110,.3)'; g.fillRect(rnd() * w, rnd() * h, 1.2, 3); } }, 10, 10),
   schotter: canvasTex(256, 256, (g, w, h) => { g.fillStyle = '#b7aa94'; g.fillRect(0, 0, w, h); for (let i = 0; i < 3500; i++) { const v = 120 + rnd() * 110 | 0; g.fillStyle = `rgb(${v},${v - 8},${v - 22})`; g.beginPath(); g.arc(rnd() * w, rnd() * h, 1 + rnd() * 2.5, 0, 7); g.fill(); } }, 12, 12),
   netz: canvasTex(64, 64, (g, w, h) => { g.clearRect(0, 0, w, h); g.strokeStyle = 'rgba(255,255,255,.9)'; g.lineWidth = 1; for (let i = 0; i <= w; i += 8) { g.beginPath(); g.moveTo(i, 0); g.lineTo(i, h); g.stroke(); g.beginPath(); g.moveTo(0, i); g.lineTo(w, i); g.stroke(); } }),
-  bord: canvasTex(128, 16, (g, w, h) => { for (let x = 0; x < w; x += 32) { g.fillStyle = Y; g.fillRect(x, 0, 16, h); g.fillStyle = '#16181c'; g.fillRect(x + 16, 0, 16, h); } }),
+  // Bordbrett wie bei Neumann auf der Baustelle: blau mit gelbem Schriftzug (Zeichnung des Herstellers vom 02.03.2026)
+  bord: canvasTex(1024, 64, (g, w, h) => { g.fillStyle = '#1f5fb0'; g.fillRect(0, 0, w, h); g.fillStyle = '#e3b62e'; g.font = '900 50px Archivo, Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('N E U M A N N', w / 2, h / 2 + 3); }),
 };
 
 /* ---------- Materialien ---------- */

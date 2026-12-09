@@ -12,13 +12,14 @@
 window.NeumannLoad={t:0,set:function(p){this.t=Math.max(this.t,p)},finish:function(){this.t=1;this.done=true}};
 setTimeout(function(){if(d.classList.contains('is-wait')){d.classList.remove('is-wait');d.classList.add('is-ready')}},10000)})();</script>
 <meta property="og:title" content="Neumann Gerüstbau GmbH | Gebaut, um zu tragen">
-<meta property="og:description" content="Gerüstbau in Berlin und Brandenburg. Ausbildungsbetrieb seit 1990.">
+<meta property="og:description" content="Gerüstbau für Großprojekte in Berlin und Brandenburg. Treppentürme bis 65 Meter, Fassadengerüste bis 35 Lagen, MJ OPTIMA mit vorlaufendem Seitenschutz.">
 <meta property="og:image" content="assets/img/og.jpg">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="assets/seq/stadt_d.webp?v=11" media="(min-width: 861px)" fetchpriority="high">
-<link rel="preload" as="image" href="assets/seq/stadt_m.webp?v=11" media="(max-width: 860px)" fetchpriority="high">
-<link rel="stylesheet" href="css/style.css?v=20">
+<link rel="preload" as="image" href="assets/hero/ambient_start.webp?v=1" media="(min-width: 861px)" fetchpriority="high">
+<link rel="preload" as="image" href="assets/hero/ambient_start_m.webp?v=1" media="(max-width: 860px)" fetchpriority="high">
+<link rel="stylesheet" href="css/style.css?v=22">
+<link rel="stylesheet" href="css/gross.css?v=1">
 <script type="importmap">{"imports":{"three":"./assets/vendor/three.module.min.js"}}</script>
 </head>
 <body>
@@ -48,17 +49,17 @@ function f(now){var el=now-t0;sh+=(L.t-sh)*0.14;if(L.t-sh<0.003)sh=L.t;
       setTimeout(function(){pre.parentNode&&pre.parentNode.removeChild(pre)},1200)},again?100:200);return}
   requestAnimationFrame(f)}
 requestAnimationFrame(f)})();</script>
-<a class="skip" href="#system">Zum Inhalt springen</a>
+<a class="skip" href="#grossprojekte">Zum Inhalt springen</a>
 
 <!-- ============ NAVIGATION ============ -->
 <header class="nav" id="nav">
   <a class="nav__logo" href="#top" aria-label="Neumann Gerüstbau GmbH, zur Startseite"><span class="logo"></span></a>
   <nav class="nav__links" id="menu" aria-label="Hauptmenü">
-    <a href="geruestarten.html" class="nav__new"><i>01</i>Gerüstarten</a>
-    <a href="projekt.html" class="nav__new"><i>02</i>Ihr Projekt</a>
-    <a href="sicherheit.html" class="nav__new"><i>03</i>Sicherheit</a>
-    <a href="#leistungen"><i>04</i>Leistungen</a>
-    <a href="#referenzen"><i>05</i>Projekte</a>
+    <a href="#grossprojekte" class="nav__new"><i>01</i>Großprojekte</a>
+    <a href="#optima"><i>02</i>System</a>
+    <a href="#safety"><i>03</i>Sicherheit</a>
+    <a href="#planung"><i>04</i>3D Planung</a>
+    <a href="#leistungen"><i>05</i>Leistungen</a>
     <a href="#unternehmen"><i>06</i>Unternehmen</a>
     <a href="#karriere" class="nav__hire"><i>07</i>Karriere</a>
     <a class="nav__menu-cta" href="#kontakt"><i>08</i>Kontakt</a>
@@ -78,14 +79,20 @@ requestAnimationFrame(f)})();</script>
     <canvas id="seq" aria-hidden="true"></canvas>
     <div class="stage__shade"></div>
     <div class="stage__grid" aria-hidden="true"><i></i><i></i><i></i></div>
+    <!-- Ambient Video ganz oben: Schnitt aus den Drohnenflügen (Siemens Turm, Berlin, Allee der Kosmonauten), ohne Ton, startet sofort. Beim Scrollen blendet es in die Animation über. Bauen: ../15_Hero_Video/ambient.py -->
+    <div class="hv" id="hv" aria-hidden="true">
+      <video id="heroVideo" muted playsinline loop autoplay preload="auto" tabindex="-1" disablepictureinpicture disableremoteplayback></video>
+      <p class="hv__cap mono" id="hvCap"><span>Im Bild</span><b>Siemens AG, Berlin</b><em>Fluchttreppenturm, 65 m</em></p>
+    </div>
+    <script>(function(){var v=document.getElementById('heroVideo');if(!v)return;var c=navigator.connection||{};if(matchMedia('(prefers-reduced-motion:reduce)').matches||c.saveData)return;var m=matchMedia('(max-width:860px)').matches,a=!!v.canPlayType&&v.canPlayType('video/mp4; codecs="av01.0.08M.08"')==='probably',big=innerWidth*Math.min(devicePixelRatio||1,2)>2100;v.muted=true;v.src='assets/hero/ambient_'+(m?'m':(a&&big?'1440':'1080'))+(a?'_av1':'')+'.mp4?v=1'})();</script>
 
     <div class="hero">
-      <p class="mono hero__kicker"><span class="pulse"></span>Gerüstbau · Berlin · seit 1990</p>
+      <p class="mono hero__kicker"><span class="pulse"></span>Gerüstbau für Großprojekte · Berlin und Brandenburg · seit 1990</p>
       <h1 class="hero__title" id="heroTitle"><span><b>Gebaut,</b></span><span><b>um zu tragen.</b></span></h1>
       <p class="hero__claim">Einer der größten Anbieter für Gerüstbau in Berlin.</p>
       <div class="hero__btns">
         <a class="btn btn--light" href="#kontakt">Projekt anfragen</a>
-        <a class="btn btn--line" href="#referenzen">Projekte ansehen</a>
+        <a class="btn btn--line" href="#grossprojekte">Großprojekte ansehen</a>
         <a class="hero__jobs" href="#karriere"><span class="pulse"></span>Wir stellen ein</a>
       </div>
     </div>
@@ -108,7 +115,7 @@ requestAnimationFrame(f)})();</script>
 
     <div class="hero__foot mono" aria-hidden="true">
       <span class="scrollcue" id="scrollcue"><i></i>Scrollen</span>
-      <span>52.5553° N · 13.5326° O</span>
+      <span>300.000 m² Gerüstmaterial · 30.000 m² Lagerplatz</span>
       <span>Berlin · <span id="yearHero">2026</span></span>
     </div>
     <button class="snd" id="snd" type="button" aria-pressed="false" aria-label="Baustellen-Geräusche ein- oder ausschalten"><i><b></b><b></b><b></b><b></b></i><span>Ton aus</span></button>
@@ -116,13 +123,128 @@ requestAnimationFrame(f)})();</script>
   </div>
 </section>
 
-<!-- ============ ERLEBEN: drei interaktive Seiten ============ -->
-<section class="explore" id="erleben" aria-label="Interaktiv erleben">
-  <p class="mono explore__kicker">Interaktiv erleben</p>
-  <div class="explore__grid">
-    <a class="explore__tile" href="geruestarten.html"><span class="mono">01</span><h2>Gerüstarten in 3D</h2><p>Sechs Gerüste bauen sich vor Ihren Augen auf. Mit Röntgenblick und Explosionsansicht.</p><i class="arr"></i></a>
-    <a class="explore__tile" href="projekt.html"><span class="mono">02</span><h2>Ihr Projekt</h2><p>Gerüst interaktiv planen, am eigenen Haus ansehen und unsere Baustellen auf der Karte entdecken.</p><i class="arr"></i></a>
-    <a class="explore__tile" href="sicherheit.html"><span class="mono">03</span><h2>Sicherheit</h2><p>Vorher und nachher, neun Punkte am Gerüst und wie wir prüfen.</p><i class="arr"></i></a>
+<!-- ============ GROSSPROJEKTE ============ -->
+<section class="big" id="grossprojekte" aria-label="Großprojekte">
+  <header class="big__head">
+    <p class="mono label">Großprojekte</p>
+    <h2 class="big__title split">Die großen Baustellen der Hauptstadt.</h2>
+    <p class="big__lead reveal">Hochhaus, Klinikneubau, Verwaltungsbau, Stadion: Wir planen, rechnen und montieren Gerüste in Größen, die Statik, Logistik und Kolonnen fordern. Mit eigenem Material, eigener Planung und einem System, das wir bis ins Bauteil kennen.</p>
+  </header>
+  <dl class="big__kpi" aria-label="Kennzahlen aus unseren Großprojekten">
+    <div><dt><b data-count="65">65</b><i>m</i></dt><dd class="mono">Fluchttreppenturm<br>Siemens Hochhaus</dd></div>
+    <div><dt><b data-count="62">62</b><i>m</i></dt><dd class="mono">Fassadengerüst MJ OPTIMA<br>Senatsverwaltung</dd></div>
+    <div><dt><b data-count="35">35</b></dt><dd class="mono">Gerüstlagen<br>Herzzentrum Charité</dd></div>
+    <div><dt><b data-count="70">70</b><i>t</i></dt><dd class="mono">Material<br>in einem einzigen Turm</dd></div>
+  </dl>
+
+  <article class="case" id="case-siemens">
+    <div class="case__media">
+      <video class="case__loop" muted playsinline loop preload="none" poster="assets/projekte/siemens_loop.webp?v=1" data-src="assets/projekte/siemens_loop.mp4?v=1" aria-label="Drohnenflug um den Treppenturm am Siemens Hochhaus"></video>
+      <span class="mono case__tag">Drohnenflug · Juli 2026</span>
+    </div>
+    <div class="case__body">
+      <p class="mono case__no"><b>01</b> Sonderkonstruktion</p>
+      <h3 class="case__title">Siemens Hochhaus, Berlin</h3>
+      <p class="case__sub">Fluchttreppenturm in Gerüstbauweise</p>
+      <p class="case__txt">Der zweite Rettungsweg für das Hochhaus in der Bauphase: ein Treppenturm über 17 Geschosse, außen am Rohbau. Ausgelegt auf 500 kg je Quadratmeter, damit er hält, wenn alle gleichzeitig flüchten. Gebaut aus serienmäßigem Modulgerüst, mit Doppel Stielverbindern alle 1,50 m und eigenem statischem Nachweis. Die BG BAU hat sich die Konstruktion vor Ort angesehen.</p>
+      <dl class="case__facts">
+        <div><dt class="mono">Höhe</dt><dd>65 m</dd></div>
+        <div><dt class="mono">Geschosse</dt><dd>17</dd></div>
+        <div><dt class="mono">Material</dt><dd>rund 70 t</dd></div>
+        <div><dt class="mono">Nutzlast</dt><dd>5,0 kN/m²</dd></div>
+        <div><dt class="mono">Grundfläche</dt><dd>6,5 × 4,7 m</dd></div>
+        <div><dt class="mono">Rettungsweg für</dt><dd>200 Personen</dd></div>
+      </dl>
+      <p class="case__sys mono">System MJ COMBI · Doppel Stielverbinder · Nachweis in Anlehnung an DIN EN 12811</p>
+      <button class="case__film" type="button" data-yt="YRUIRt_D_os" data-title="Ortstermin: 65 Meter Fluchttreppenturm"><span class="case__play" aria-hidden="true"></span><span><b>Baustellenfilm ansehen</b><small class="mono">MJ Gerüst Ortstermin · 5:05 · YouTube</small></span></button>
+    </div>
+  </article>
+
+  <article class="case case--flip" id="case-charite">
+    <div class="case__media">
+      <img src="assets/img/ref/baustelle_charite.webp" alt="Eingerüsteter Neubau an der Charité" loading="lazy">
+      <span class="mono case__tag">Campus Virchow Klinikum</span>
+    </div>
+    <div class="case__body">
+      <p class="mono case__no"><b>02</b> Fassadengerüst mit Bauaufzug</p>
+      <h3 class="case__title">Charité, Neubau Herzzentrum</h3>
+      <p class="case__sub">35 Lagen an jeder Fassade</p>
+      <p class="case__txt">Fassadengerüste über die volle Höhe des Hochhauses, geplant mit Gerüststellplan je Ebene, Ansichten je Fassade, Verankerungsraster und Bauaufzügen an Süd und West. Die Planung entsteht bei uns in CAD, auf Grundlage der Pläne der Architekten.</p>
+      <dl class="case__facts">
+        <div><dt class="mono">Gerüstlagen</dt><dd>35</dd></div>
+        <div><dt class="mono">Gerüsthöhe</dt><dd>rund 70 m</dd></div>
+        <div><dt class="mono">Fassadenlänge</dt><dd>bis 61 m</dd></div>
+        <div><dt class="mono">Feldlänge</dt><dd>2,50 m</dd></div>
+        <div><dt class="mono">Felder je Fassade</dt><dd>21 bis 25</dd></div>
+        <div><dt class="mono">Fläche je Fassade</dt><dd>bis 4.200 m²</dd></div>
+      </dl>
+      <p class="case__sys mono">Planstand · Kennzahlen aus Gerüststellplan und Ansichten</p>
+      <a class="case__film case__film--link" href="#planung"><span class="case__play case__play--3d" aria-hidden="true"></span><span><b>Gerüstplanung in 3D ansehen</b><small class="mono">Modell nach unserem Gerüststellplan</small></span></a>
+    </div>
+  </article>
+
+  <article class="case" id="case-senat">
+    <div class="case__media case__media--num">
+      <div class="case__num" aria-hidden="true"><b>62</b><i>m</i></div>
+      <p class="case__numcap mono">Rahmenloses Gerüst mit voreilendem Geländer.<br>Vorgestellt in „Der Gerüstbauer“, Ausgabe 02/2021.</p>
+      <span class="mono case__tag">Württembergische Straße 6</span>
+    </div>
+    <div class="case__body">
+      <p class="mono case__no"><b>03</b> Fassadengerüst MJ OPTIMA</p>
+      <h3 class="case__title">Senatsverwaltung für Stadtentwicklung</h3>
+      <p class="case__sub">Sanierung bis auf 62 Meter Höhe</p>
+      <p class="case__txt">Für die Sanierung des Hochhauses in Wilmersdorf haben wir das Modulgeländersystem MJ OPTIMA bis auf 62 Meter geführt. In jeder Lage steht der Seitenschutz, bevor sie betreten wird. Der Hersteller hat die Baustelle in einem eigenen Film begleitet.</p>
+      <dl class="case__facts">
+        <div><dt class="mono">Höhe</dt><dd>62 m</dd></div>
+        <div><dt class="mono">System</dt><dd>MJ OPTIMA</dd></div>
+        <div><dt class="mono">Seitenschutz</dt><dd>voreilend</dd></div>
+      </dl>
+      <button class="case__film" type="button" data-yt="vAmUk3sCu5g" data-title="Ortstermin: Feuerprobe bestanden"><span class="case__play" aria-hidden="true"></span><span><b>Baustellenfilm ansehen</b><small class="mono">MJ Gerüst Ortstermin · 6:31 · YouTube</small></span></button>
+    </div>
+  </article>
+
+  <div class="more-cases">
+    <p class="mono more-cases__kicker">Weitere Großbaustellen</p>
+    <div class="more-cases__grid">
+      <a class="mcase" href="#referenzen" data-showroom>
+        <div class="mcase__img"><img src="assets/img/ref/baustelle_alte_foersterei_union.webp" alt="Eingerüstetes Trainingszentrum an der Alten Försterei" loading="lazy"></div>
+        <p class="mono">Sport · Köpenick</p><h3>1. FC Union Berlin</h3><p class="mcase__t">Trainingszentrum an der Alten Försterei</p>
+      </a>
+      <a class="mcase" href="#referenzen" data-showroom>
+        <div class="mcase__img"><video class="case__loop" muted playsinline loop preload="none" poster="assets/projekte/adk_loop.webp?v=1" data-src="assets/projekte/adk_loop.mp4?v=1" aria-label="Drohnenflug über die eingerüstete Baustelle an der Allee der Kosmonauten"></video></div>
+        <p class="mono">Wohnungsbau · Marzahn</p><h3>Allee der Kosmonauten</h3><p class="mcase__t">Neubau, an allen Seiten und in den Höfen eingerüstet</p>
+      </a>
+      <a class="mcase" href="#referenzen" data-showroom>
+        <div class="mcase__img"><img src="assets/img/ref/baustelle_htw.webp" alt="Eingerüstetes Gebäude der HTW Berlin" loading="lazy"></div>
+        <p class="mono">Öffentliche Bauten</p><h3>HTW Berlin</h3><p class="mcase__t">Hochschule für Technik und Wirtschaft</p>
+      </a>
+      <a class="mcase" href="#referenzen" data-showroom>
+        <div class="mcase__img"><img src="assets/img/ref/baustelle_unter_den_linden.webp" alt="Eingerüstetes Gebäude Unter den Linden" loading="lazy"></div>
+        <p class="mono">Gewerbe · Mitte</p><h3>Unter den Linden</h3><p class="mcase__t">Gerüst mit Verkleidung im Boulevard</p>
+      </a>
+    </div>
+    <button class="btn btn--line more-cases__all" type="button" data-showroom>Alle aktuellen Baustellen im Showroom</button>
+  </div>
+</section>
+
+<!-- ============ KUNDEN UND PARTNER ============ -->
+<section class="partners" id="partner" aria-label="Kunden und Partner">
+  <header class="partners__head">
+    <p class="mono label">Kunden und Partner</p>
+    <h2 class="split">Wer in Berlin groß baut, kennt unsere Gerüste.</h2>
+  </header>
+  <ul class="partners__wall" id="partnerWall">
+    <li><span>Siemens AG</span><small class="mono">Hochhaus Neubau</small></li>
+    <li><span>Charité</span><small class="mono">Neubau Herzzentrum</small></li>
+    <li><span>1. FC Union Berlin</span><small class="mono">Trainingszentrum</small></li>
+    <li><span>Senatsverwaltung für Stadtentwicklung</span><small class="mono">Sanierung Hochhaus</small></li>
+    <li><span>Tesla</span><small class="mono">Brandenburg</small></li>
+    <li><span>HTW Berlin</span><small class="mono">Hochschule</small></li>
+  </ul>
+  <div class="partners__cols">
+    <div><h3 class="mono">System und Hersteller</h3><p><b>MJ Gerüst und plettac.</b> Unser Hauptsystem ist MJ OPTIMA, dazu das Modulgerüst MJ COMBI. MJ Gerüst hat zwei unserer Baustellen in eigenen Filmen begleitet.</p></div>
+    <div><h3 class="mono">Arbeitsschutz</h3><p><b>BG BAU.</b> Wir arbeiten nach dem Arbeitsschutzmanagement AMS BAU. Ihren Schulungsfilm zur sicheren Gerüstnutzung hat die BG BAU auf einer unserer Baustellen gedreht.</p></div>
+    <div><h3 class="mono">Verband</h3><p><b>Bundesverband Gerüstbau.</b> Mitglied und Ausbildungsbetrieb seit 1990.</p></div>
   </div>
 </section>
 
@@ -140,6 +262,112 @@ requestAnimationFrame(f)})();</script>
       <span class="film__btn"><i></i></span>
       <span class="mono">Film abspielen · mit Ton</span>
     </button>
+  </div>
+</section>
+
+<!-- ============ SYSTEM: MJ OPTIMA ============ -->
+<section class="optima" id="optima" aria-label="Gerüstsystem MJ OPTIMA">
+  <div class="optima__head">
+    <p class="mono label">System</p>
+    <h2 class="split">MJ OPTIMA. Der Seitenschutz steht, bevor jemand die Lage betritt.</h2>
+    <p class="optima__lead reveal">Seit rund sieben Jahren rüsten wir mit dem Modulgeländersystem MJ OPTIMA von MJ Gerüst, lange bevor es Standard wurde. Das Geländer der nächsten Lage wird von unten montiert, aus gesicherter Position. So erfüllt jede unserer Baustellen die Forderung nach vorlaufendem Seitenschutz, ohne dass der Aufbau langsamer wird.</p>
+  </div>
+  <ul class="optima__specs">
+    <li><b>6,8<i>kg</i></b><h3>Geländerstiel aus hochfestem Stahl</h3><p>Rund 2,5 kg leichter als gewichtsoptimierte Modulstiele. Weniger Gewicht je Griff, mehr Tempo im Aufbau.</p></li>
+    <li><b>1<i>m</i></b><h3>Stoß über der Belagebene</h3><p>Der neu entwickelte Rohrverbinder sitzt rund einen Meter über dem Belag. Das macht den voreilenden Seitenschutz erst möglich.</p></li>
+    <li><b>3<i>fach</i></b><h3>Umlaufender Seitenschutz</h3><p>Geländerholm, Zwischenholm und Bordbrett in der obersten Lage, an Längsseite und Stirnseite, montiert von unten.</p></li>
+    <li><b>62<i>m</i></b><h3>Bewährt im Hochhaus</h3><p>Rahmenlos und frei wie ein Modulgerüst. Bei uns im Einsatz bis 62 Meter Höhe.</p></li>
+  </ul>
+  <div class="optima__film" id="optimaFilm">
+    <div class="optima__film-txt">
+      <p class="mono label">Aufbauprinzip</p>
+      <h3>Feld für Feld, immer gesichert.</h3>
+      <ol class="optima__steps">
+        <li><span class="mono">01</span>Aufstellpunkte, Fußspindeln, Grundrahmen</li>
+        <li><span class="mono">02</span>Basisstiele aufstecken: der Meterstoß</li>
+        <li><span class="mono">03</span>Geländerstiel mit Stirngeländer nach oben führen</li>
+        <li><span class="mono">04</span>Rückengeländer von unten in den Kippstift einhängen</li>
+        <li><span class="mono">05</span>Belagriegel und Belag, die Lage ist rundum gesichert</li>
+      </ol>
+    </div>
+    <div class="optima__film-frame film__frame vid" id="optimaFrame">
+      <video id="optimaVideo" preload="none" playsinline controlslist="nodownload" poster="assets/video/mj_optima_poster.webp?v=1">
+        <source src="assets/video/mj_optima_einfach_optimal.mp4?v=1" type="video/mp4">
+      </video>
+      <button class="film__play vid__play" type="button" aria-label="Film zum System MJ OPTIMA abspielen">
+        <span class="film__btn"><i></i></span>
+        <span class="mono">MJ OPTIMA: das Aufbauprinzip · 3:39 · Film von MJ Gerüst</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SAFETY FIRST ============ -->
+<section class="safety" id="safety" aria-label="Safety First">
+  <div class="safety__head">
+    <p class="mono label">Sicherheit</p>
+    <h2 class="safety__title"><span>Safety</span> <span>First.</span></h2>
+    <p class="safety__lead reveal">Jedes Gerüst wird geplant, verankert, geprüft und gekennzeichnet, bevor es jemand betritt. Wir arbeiten nach dem Arbeitsschutzmanagement AMS BAU der BG BAU und halten Material, Kolonnen und Planung auf dem Stand der Technik.</p>
+    <ul class="safety__list">
+      <li><span class="mono">01</span>Plan für den Gebrauch an jedem Gerüst, mit Lastklasse und Breitenklasse</li>
+      <li><span class="mono">02</span>Dreiteiliger Seitenschutz, auch an jeder Stirnseite</li>
+      <li><span class="mono">03</span>Verankerung nach Raster, Zusatzanker nach Statik</li>
+      <li><span class="mono">04</span>Beläge vollflächig und gegen Ausheben gesichert</li>
+      <li><span class="mono">05</span>Tragfähiger Untergrund, lastverteilende Unterlagen</li>
+      <li><span class="mono">06</span>Prüfung durch eine befähigte Person vor jeder Freigabe</li>
+    </ul>
+    <a class="btn btn--line" href="sicherheit.html">Sicherheit im Detail</a>
+  </div>
+  <div class="safety__film">
+    <div class="film__frame vid" id="bgFrame">
+      <video id="bgVideo" preload="none" playsinline controlslist="nodownload" poster="assets/video/bg_bau_poster.webp?v=1">
+        <source src="assets/video/bg_bau_gerueste_sicher_nutzen.mp4?v=1" type="video/mp4">
+      </video>
+      <button class="film__play vid__play" type="button" aria-label="Film Gerüste sicher nutzen abspielen">
+        <span class="film__btn"><i></i></span>
+        <span class="mono">Gerüste sicher nutzen · 6:35 · mit Ton</span>
+      </button>
+    </div>
+    <p class="safety__credit mono">Schulungsfilm der BG BAU, gedreht auf einer unserer Baustellen. Er läuft bundesweit in Unterweisungen.</p>
+  </div>
+</section>
+
+<!-- ============ DIGITALE PLANUNG: Charité Herzzentrum als 3D Modell ============ -->
+<section class="plan3d" id="planung" aria-label="Digitale Gerüstplanung in 3D">
+  <header class="plan3d__head">
+    <div>
+      <p class="mono label">Digitale Planung</p>
+      <h2 class="split">Erst im Modell. Dann am Bauwerk.</h2>
+    </div>
+    <p class="plan3d__lead reveal">Große Gerüste entstehen bei uns zuerst in CAD: Gerüststellplan je Ebene, Ansichten je Fassade, Verankerungsraster, Aufzüge und Lasten. Das Modell ist die Grundlage für Statik, Materialliste und Montage. Hier als Beispiel: der Neubau des Herzzentrums der Charité.</p>
+  </header>
+  <div class="plan3d__stage">
+    <canvas id="c3d" aria-label="3D Modell: Gerüst am Neubau Herzzentrum der Charité"></canvas>
+    <div class="plan3d__hud">
+      <p class="mono plan3d__name"><b>Charité, Neubau Herzzentrum</b><span>Vereinfachtes Modell nach unserem Gerüststellplan</span></p>
+      <dl class="plan3d__out" id="c3dOut"></dl>
+    </div>
+    <div class="plan3d__ctrl" id="c3dCtrl">
+      <label class="plan3d__range"><span class="mono">Gerüstlage <b id="c3dLage">35</b> / 35</span><input type="range" id="c3dRange" min="0" max="35" step="1" value="35" aria-label="Gerüstlage"></label>
+      <div class="plan3d__btns">
+        <button type="button" data-k="anker" aria-pressed="true">Verankerung</button>
+        <button type="button" data-k="aufzug" aria-pressed="true">Bauaufzug</button>
+        <button type="button" data-k="netz" aria-pressed="false">Netz</button>
+        <button type="button" data-k="dreh" aria-pressed="true">Drehen</button>
+      </div>
+    </div>
+    <p class="plan3d__help mono">Ziehen zum Drehen und Kippen</p>
+    <button class="plan3d__start btn btn--light" type="button" id="c3dStart">3D Modell starten</button>
+  </div>
+</section>
+
+<!-- ============ ERLEBEN: drei interaktive Seiten ============ -->
+<section class="explore" id="erleben" aria-label="Interaktiv erleben">
+  <p class="mono explore__kicker">Selbst ausprobieren</p>
+  <div class="explore__grid">
+    <a class="explore__tile" href="geruestarten.html"><span class="mono">01</span><h2>Gerüstarten in 3D</h2><p>Sechs Gerüste bauen sich vor Ihren Augen auf. Mit Röntgenblick und Explosionsansicht.</p><i class="arr"></i></a>
+    <a class="explore__tile" href="projekt.html"><span class="mono">02</span><h2>Ihr Projekt</h2><p>Gerüst interaktiv planen, am eigenen Haus ansehen und unsere Baustellen auf der Karte entdecken.</p><i class="arr"></i></a>
+    <a class="explore__tile" href="sicherheit.html"><span class="mono">03</span><h2>Sicherheit</h2><p>Vorher und nachher, neun Punkte am Gerüst und wie wir prüfen.</p><i class="arr"></i></a>
   </div>
 </section>
 
@@ -227,9 +455,9 @@ requestAnimationFrame(f)})();</script>
     <span class="mono coord__x">X: <b id="cx">99</b></span>
     <span class="mono coord__y">Y: <b id="cy">141</b></span>
     <div class="values__facts">
-      <div><b data-count="1990">1990</b><span class="mono">Gegründet</span></div>
-      <div><b data-count="5">5</b><span class="mono">Leistungsbereiche</span></div>
-      <div><b data-count="18">18</b><span class="mono">Aktuelle Baustellen online</span></div>
+      <div><b data-count="300000">300.000</b><span class="mono">m² Gerüstmaterial im eigenen Bestand</span></div>
+      <div><b data-count="30000">30.000</b><span class="mono">m² Lagerplatz in Marzahn</span></div>
+      <div><b data-count="36">36</b><span class="mono">Jahre am Markt, seit 1990</span></div>
       <div><b>B·BB</b><span class="mono">Berlin und Brandenburg</span></div>
     </div>
   </div>
@@ -339,11 +567,12 @@ requestAnimationFrame(f)})();</script>
 <div class="lightbox" id="lightbox" hidden><button aria-label="Schließen">×</button><figure><img alt=""><figcaption class="mono"></figcaption></figure></div>
 
 <script src="js/data.js?v=14"></script>
-<script src="js/frames.js?v=12"></script>
+<script src="js/frames.js?v=13"></script>
 <script src="assets/vendor/lenis.min.js"></script>
 <script src="js/verkehr.js?v=11"></script>
-<script src="js/main.js?v=15"></script>
+<script src="js/main.js?v=17"></script>
 <script src="js/sound.js?v=11"></script>
-<script src="js/showroom.js?v=2" defer></script>
+<script src="js/showroom.js?v=3" defer></script>
+<script src="js/gross.js?v=1" defer></script>
 </body>
 </html>

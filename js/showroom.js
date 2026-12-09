@@ -1,4 +1,5 @@
-/* Showroom: Knopf oben rechts öffnet ein Glas Overlay mit allen Referenzprojekten (Seite dahinter weich und dunkler).
+/* Kennzahlen je Baustelle: Feld m (Gerüstfläche in m², als Text) und j (Jahr) in js/data.js ergänzen, dann stehen sie in der Unterschrift.
+   Showroom: Knopf oben rechts öffnet ein Glas Overlay mit allen Referenzprojekten (Seite dahinter weich und dunkler).
    Kachelwand mit Filter nach Kategorie, Großansicht mit Blättern (Pfeile, Wischen), Direktlink #showroom. */
 (function () {
 'use strict';
@@ -40,7 +41,7 @@ function build() {
   wall.innerHTML = refs.map(function (r, i) {
     return '<button class="sr__t" type="button" data-i="' + i + '" data-k="' + esc(r.k) + '" style="--ar:' + (r.r || 1.333) + '" aria-label="' + esc(r.t) + ', ' + esc(r.k) + ', groß ansehen">' +
       '<img src="' + esc(r.f) + '" alt="' + esc(r.t) + ', eingerüstet von Neumann Gerüstbau" loading="lazy" decoding="async">' +
-      '<span class="sr__cap"><b>' + esc(r.t) + '</b><span class="mono">' + esc(r.k) + (r.o ? ' · ' + esc(r.o) : '') + '</span></span></button>';
+      '<span class="sr__cap"><b>' + esc(r.t) + '</b><span class="mono">' + esc(r.k) + (r.o ? ' · ' + esc(r.o) : '') + (r.m ? ' · ' + esc(r.m) + ' m²' : '') + (r.j ? ' · ' + esc(r.j) : '') + '</span></span></button>';
   }).join('');
   tiles = [].slice.call(wall.querySelectorAll('.sr__t'));
 
@@ -114,7 +115,7 @@ function target(r) {
   return { l: (vw - w) / 2, t: (vh - h) / 2 - (mob ? 10 : 6), w: w, h: h };
 }
 function place(img, R) { img.style.left = R.l + 'px'; img.style.top = R.t + 'px'; img.style.width = R.w + 'px'; img.style.height = R.h + 'px'; }
-function caption(i) { var r = refs[i]; lb.querySelector('.srl__cap').textContent = r.t + (r.o ? ', ' + r.o : '') + ' · ' + r.k + ' · ' + (i + 1) + ' / ' + refs.length; }
+function caption(i) { var r = refs[i]; lb.querySelector('.srl__cap').textContent = r.t + (r.o ? ', ' + r.o : '') + ' · ' + r.k + (r.m ? ' · ' + r.m + ' m² Gerüst' : '') + (r.j ? ' · ' + r.j : '') + ' · ' + (i + 1) + ' / ' + refs.length; }
 function lbOpen(i) {
   cur = i; var r = refs[i], img = lb.querySelector('.srl__img'), tile = tiles[i], tr = tile.querySelector('img').getBoundingClientRect(), R = target(r.r || 1.333);
   img.src = r.f; img.alt = r.t + ', eingerüstet von Neumann Gerüstbau'; caption(i); place(img, R);
