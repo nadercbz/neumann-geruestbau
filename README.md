@@ -3,7 +3,11 @@
 Vorschau der neuen Website für die Neumann Gerüstbau GmbH, Berlin.
 Statische Seite ohne Build: HTML, CSS, JavaScript. Die Scroll-Animation besteht aus 121 Einzelbildern in `assets/frames`.
 
-## Version 16: Seite für Profis und Großprojekte (09.12.2026, lokal, noch nicht online)
+## Version 17: neuer Imagefilm (10.12.2026)
+- Imagefilm V5 (46 s) ersetzt den alten Film im Abschnitt Film: echtes Drohnenmaterial des Kunden, Start mit dem Siemens Hochhaus und Logo, Zahlen 65 m, 17 Geschosse, 70 t, 35 Lagen, Safety First, am Ende die BG BAU als Schrift (Schulungsfilm auf einer Neumann Baustelle gedreht, ohne Logo). Quelle und Bauanleitung in `../16_Imagefilm_V5/` (`BERICHT.md`), Stimme Higgsfield Eleven v4.
+- Offen beim Kunden: Freigabe der Namen Siemens, Charité und BG BAU.
+
+## Version 16: Seite für Profis und Großprojekte (09.12.2026, live seit 09.12.2026 abends, Commit 2f804a2)
 - Auftrag aus der Besprechung beim Kunden am 08.12.2026 (Aufnahme und Abschrift in `../03_Rohdaten/Kunde_2026-12-09/`, dort auch alles Material und `ZUARBEIT_KUNDE.md` mit den noch fehlenden Angaben). Ziel: Größe zeigen, Profis überzeugen, besser als die Seite von MENKE Gerüstbau (Wettbewerber, kein Kunde).
 - Ganz oben ein Ambient Video ohne Ton aus den Drohnenflügen (Siemens Turm 2026, Blick über Berlin, Allee der Kosmonauten 2023), 28 s Schleife mit weichen Blenden, startet sofort. Beim Scrollen blendet es in die Scroll Animation über. Dateien `assets/hero/ambient_*` (AV1 1080p 8 MB, 1440p für große Bildschirme, H.264 Rückfall, Handy hochkant 4,7 MB), gebaut mit `../15_Hero_Video/ambient.py`. Die Bildunterschrift wechselt mit den Einstellungen (`HV_CAPS` in `js/main.js`). Der Ladebildschirm wartet auf das Video und jedes 8. Scroll Bild.
 - Neue Abschnitte auf der Startseite (Stil `css/gross.css`, Funktionen `js/gross.js`): Großprojekte mit Kennzahlen (Siemens Fluchttreppenturm 65 m, Charité Herzzentrum 35 Lagen, Senatsverwaltung MJ OPTIMA 62 m, weitere Baustellen), Kunden und Partner, System MJ OPTIMA mit dem Film des Herstellers (der Kunde darf die Filme von MJ Gerüst nutzen), Safety First mit dem Schulungsfilm der BG BAU, digitale Planung mit 3D Modell.
