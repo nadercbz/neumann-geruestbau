@@ -68,8 +68,8 @@
 @media (max-width:760px){.pmap__legende{left:var(--pad)}}
 
 /* ---------- Logo Band: Kunden und Partner, zwei Reihen, laufen langsam gegeneinander ---------- */
-.logos{position:relative;overflow:hidden;background:#1b1d21;color:#fff;padding:clamp(34px,4.6vw,64px) 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
-.logos__row{display:flex;overflow:hidden}
+.logos{position:relative;overflow:hidden;background:#1b1d21;color:#fff;padding:clamp(34px,4.6vw,64px) 0}
+.logos__row{display:flex;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
 .logos__row+.logos__row{margin-top:clamp(30px,4vw,56px)}
 .logos__track{display:flex;flex:none;align-items:center;gap:clamp(48px,6.4vw,104px);padding-right:clamp(48px,6.4vw,104px);animation:logos-lauf var(--dauer,80s) linear infinite}
 .logos__row--rueck .logos__track{animation-direction:reverse}
@@ -78,8 +78,7 @@
 .logos__track img:hover{opacity:1}
 @keyframes logos-lauf{to{transform:translateX(-100%)}}
 @media (prefers-reduced-motion:reduce){
-  .logos{-webkit-mask-image:none;mask-image:none}
-  .logos__row{flex-wrap:wrap;justify-content:center}
+  .logos__row{flex-wrap:wrap;justify-content:center;-webkit-mask-image:none;mask-image:none}
   .logos__track{animation:none;flex-wrap:wrap;justify-content:center;row-gap:28px;padding:0 var(--pad)}
   .logos__track[aria-hidden=true]{display:none}
 }
