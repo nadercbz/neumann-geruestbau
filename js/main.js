@@ -10,7 +10,8 @@ var pad=function(n,l){n=String(n);while(n.length<l)n='0'+n;return n};
 // Abbau mit Rückfahrt der Kamera. Es wird immer genau ein Bild gezeigt, kein Überblenden.
 var F=window.NEUMANN_SEQ, N=F.frames, scrolly=$('#scrolly'), stage=$('.stage'), canvas=$('#seq'), ctx=canvas.getContext('2d');
 var mobile=window.matchMedia('(max-width:860px)'), dir=mobile.matches?'m':'d';
-var Z0=0.012, Z1=0.2, A1=0.5, B1=0.66, C1=0.95; // Startansicht, Anflug von oben, Aufbau, Sanierung, Abbau (Anteile der Scrollstrecke)
+var ZZ=F.z||[0.012,0.2,0.5,0.66,0.95], Z0=ZZ[0], Z1=ZZ[1], A1=ZZ[2], B1=ZZ[3], C1=ZZ[4]; // Startansicht, Anflug von oben, Aufbau, Standzeit, Abbau (Anteile der Scrollstrecke, in frames.js als z überschreibbar)
+function lvl(i){return Math.min(1,i/((F.full||N)-1))*F.levels} // Gerüstlage zum Bild (frames.js: full = Bild, an dem die oberste Lage steht)
 var phases=$$('.phases li').map(function(el){return{el:el,a:+el.dataset.a,b:+el.dataset.b,hero:el.classList.contains('is-hero')}});
 var hero=$('.hero'), meterNum=$('#meterNum'), meterBar=$('#meterBar'), meterPct=$('#meterPct'), cue=$('#scrollcue'), loader=$('#loader'), loaderBar=$('#loader i'), nav=$('#nav');
 var V='?v='+F.v, cur=0, target=0, needs=true;
@@ -138,7 +139,7 @@ function render(){
   }
   if(fp<A1||statics<3&&fp<B1){ // Aufbau mit Kamerafahrt
     var bi=nearest(B,Math.round(Math.min(1,(fp-Z1)/(A1-Z1))*(N-1)));if(bi<0)return null;
-    draw(pick(B,bi));return{lv:bi/(N-1)*F.levels,ph:'b',i:bi};
+    draw(pick(B,bi));return{lv:lvl(bi),ph:'b',i:bi};
   }
   if(fp<B1&&statics===3){ // Standzeit: Sanierung von oben nach unten mit harter Kante
     var w=clamp((fp-A1)/(B1-A1)*1.15-0.08,0,1);
@@ -149,7 +150,7 @@ function render(){
   }
   var t=clamp((fp-B1)/(C1-B1),0,1), di=nearest(Dn,Math.round((1-t)*(ND-1)));
   if(di<0){var b2=nearest(B,N-1);if(b2>=0)draw(B.img[b2]);return{lv:F.levels,ph:'s',i:-1}}
-  draw(pick(Dn,di));var bf=Math.min(N-1,di*2);return{lv:bf/(N-1)*F.levels,ph:t<1?'d':'e',i:bf};
+  draw(pick(Dn,di));var bf=Math.min(N-1,di*2);return{lv:lvl(bf),ph:t<1?'d':'e',i:bf};
 }
 var lastFp=-1, stageOn=true;
 function onScroll(){

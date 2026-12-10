@@ -18,7 +18,7 @@ setTimeout(function(){if(d.classList.contains('is-wait')){d.classList.remove('is
 <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="assets/hero/ambient_start.webp?v=1" media="(min-width: 861px)" fetchpriority="high">
 <link rel="preload" as="image" href="assets/hero/ambient_start_m.webp?v=1" media="(max-width: 860px)" fetchpriority="high">
-<link rel="stylesheet" href="css/style.css?v=22">
+<link rel="stylesheet" href="css/style.css?v=23">
 <link rel="stylesheet" href="css/gross.css?v=1">
 <script type="importmap">{"imports":{"three":"./assets/vendor/three.module.min.js"}}</script>
 </head>
@@ -98,16 +98,18 @@ requestAnimationFrame(f)})();</script>
     </div>
 
     <ol class="phases" aria-hidden="true">
-      <li data-a="0" data-b="0.012" class="is-hero"><b>00</b><span>Bestand</span><em>Altbau, 1902. Fünf Geschosse, Mansarddach, Erker.</em></li>
-      <li data-a="0.13" data-b="0.2"><b>00</b><span>Bestand</span><em>Altbau, 1902. Fünf Geschosse, Mansarddach, Erker.</em></li>
-      <li data-a="0.2" data-b="0.5"><b>01</b><span>Aufbau</span><em>Fußplatten, Stiele, Riegel. Lage für Lage verankert.</em></li>
-      <li data-a="0.5" data-b="0.66"><b>02</b><span>Standzeit</span><em>Die Fassade wird saniert. Das Gerüst trägt Maler, Stuckateure und Dachdecker.</em></li>
-      <li data-a="0.66" data-b="0.95"><b>03</b><span>Abbau</span><em>Zügig zurück, sauber abtransportiert.</em></li>
-      <li data-a="0.95" data-b="1.01"><b>04</b><span>Übergabe</span><em>Was bleibt, ist die Fassade.</em></li>
+      <!-- Grenzen passend zu z in js/frames.js: Start 0.05, Anflug bis 0.30, Aufbau bis 0.58, Standzeit bis 0.71, Abbau bis 0.95 -->
+      <li data-a="0" data-b="0.012" class="is-hero"><b>00</b><span>Berlin</span><em>Unser Revier seit 1990.</em></li>
+      <li data-a="0.045" data-b="0.2"><b>00 · VISUALISIERUNG</b><span>Berlin</span><em>Unser Revier seit 1990. In der Mitte der Fernsehturm, rechts die Spree.</em></li>
+      <li data-a="0.235" data-b="0.3"><b>00 · VISUALISIERUNG</b><span>Charité</span><em>Campus Virchow Klinikum. Neubau Herzzentrum, ein Hochhaus im Rohbau.</em></li>
+      <li data-a="0.3" data-b="0.58"><b>01 · VISUALISIERUNG</b><span>Aufbau</span><em>35 Lagen an jeder Fassade. Feld für Feld verankert, die Bauaufzüge wachsen mit.</em></li>
+      <li data-a="0.58" data-b="0.71"><b>02 · VISUALISIERUNG</b><span>Standzeit</span><em>Hinter dem Gerüst entsteht die Fassade. Es steht, solange die Gewerke es brauchen.</em></li>
+      <li data-a="0.71" data-b="0.95"><b>03 · VISUALISIERUNG</b><span>Abbau</span><em>Lage für Lage zurück, sauber abtransportiert.</em></li>
+      <li data-a="0.95" data-b="1.01"><b>04 · VISUALISIERUNG</b><span>Übergabe</span><em>Was bleibt, ist die Fassade.</em></li>
     </ol>
 
     <div class="meter" aria-hidden="true">
-      <span class="mono">Ebene</span>
+      <span class="mono">Lage</span>
       <b id="meterNum">00</b>
       <div class="meter__bar"><i id="meterBar"></i></div>
       <span class="mono" id="meterPct">000 %</span>
@@ -541,11 +543,11 @@ requestAnimationFrame(f)})();</script>
 <div class="lightbox" id="lightbox" hidden><button aria-label="Schließen">×</button><figure><img alt=""><figcaption class="mono"></figcaption></figure></div>
 
 <script src="js/data.js?v=14"></script>
-<script src="js/frames.js?v=13"></script>
+<script src="js/frames.js?v=14"></script>
 <script src="assets/vendor/lenis.min.js"></script>
 <script src="js/verkehr.js?v=11"></script>
-<script src="js/main.js?v=18"></script>
-<script src="js/sound.js?v=11"></script>
+<script src="js/main.js?v=19"></script>
+<script src="js/sound.js?v=12"></script>
 <script src="js/showroom.js?v=3" defer></script>
 <script src="js/gross.js?v=1" defer></script>
 </body>

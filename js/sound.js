@@ -5,7 +5,7 @@ var btn=document.getElementById('snd'); if(!btn)return;
 var ctx=null, buf={}, master=null, amb=null, ambGain=null, on=false, last=-1, lastPhase='', lastPlay=0;
 var FILES=['rohr','rahmen','kupplung','belag','gelaender','abbau','banner','strasse'];
 // Ablauf je Gerüstlage aus der Blender-Animation: Lage alle 15 Bilder, Start bei Bild 6
-var LF=15, T0=6;
+var SQ=window.NEUMANN_SEQ||{}, LF=SQ.sndLF||15, T0=SQ.sndT0||6, BN=SQ.sndBanner||118; // in frames.js überschreibbar
 function load(){
   return Promise.all(FILES.map(function(n){return fetch('assets/sfx/'+n+'.mp3').then(function(r){return r.arrayBuffer()}).then(function(a){return new Promise(function(res){ctx.decodeAudioData(a,function(b){buf[n]=b;res()},function(){res()})})})}));
 }
@@ -18,7 +18,7 @@ function play(name,vol,pan,rate){
   s.start();
 }
 function eventFor(i,rev){ // welches Bauteil wird bei diesem Bild eingesetzt?
-  if(i>=118)return rev?['banner',0.5]:['banner',0.55];
+  if(i>=BN)return rev?['banner',0.5]:['banner',0.55];
   if(i<T0)return['rahmen',0.35];
   var k=(i-T0)%LF;
   if(rev)return k<5?['abbau',0.7]:k<10?['rohr',0.45]:['belag',0.4];
