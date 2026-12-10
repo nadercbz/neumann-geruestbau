@@ -565,3 +565,27 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .hv__cap{top:calc(var(--nav) + 16px);right:auto;left:var(--pad);transform:none;text-align:left;padding:0 0 0 10px;border-right:0;border-left:2px solid var(--blue)}
   .hv__cap b{font-size:14px}
 }
+
+/* ---------- Logo oben links größer (10.12.2026, Wunsch Nader): über dem Startbild groß, in der dunklen Leiste etwas kleiner ---------- */
+:root{--nav:84px}
+.nav__logo{position:relative;display:block}
+.nav__logo .logo{width:clamp(186px,13vw,270px);transition:width .45s var(--ease)}
+.nav{transition:background .4s,border-color .4s,height .45s var(--ease)}
+.nav:not(.is-solid){height:clamp(88px,6.4vw,124px)}
+.nav.is-solid .logo{width:186px}
+@media (max-width:860px){
+  :root{--nav:72px}
+  .nav__logo .logo,.nav.is-solid .logo{width:clamp(132px,40vw,170px)}
+  .nav:not(.is-solid){height:var(--nav)}
+}
+@media (max-width:480px){.nav__menu>span{display:none}.nav__menu b{border-left:0}.nav{gap:12px}}
+@media (max-width:860px){.hv__cap{bottom:auto}} /* sonst läuft der gelbe Strich bis unter den Text */
+@media (min-width:1081px) and (max-width:1220px){ /* Platz für das größere Logo: Menü schon hier als Knopf */
+  .nav__links{display:none}
+  .nav__menu{display:flex}
+  .nav__links.is-open{display:flex;position:fixed;top:var(--nav);left:0;right:0;height:calc(100vh - var(--nav));flex-direction:column;gap:0;background:var(--ink);padding:24px var(--pad);border-top:1px solid var(--line-d)}
+  .nav__links.is-open a{display:flex;align-items:baseline;gap:18px;font-family:Archivo,sans-serif;font-size:clamp(32px,7vw,54px);letter-spacing:-.03em;text-transform:none;padding:12px 0;border-bottom:1px solid var(--line-d);opacity:1}
+  .nav__links.is-open a i{display:inline;font-family:var(--mono);font-style:normal;font-size:11px;letter-spacing:.14em;color:var(--mut-d)}
+  .nav__links.is-open a.is-active::after{display:none}
+  .nav__links.is-open .nav__menu-cta{display:flex!important}
+}
