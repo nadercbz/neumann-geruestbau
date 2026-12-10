@@ -3,6 +3,11 @@
 Vorschau der neuen Website für die Neumann Gerüstbau GmbH, Berlin.
 Statische Seite ohne Build: HTML, CSS, JavaScript. Die Scroll-Animation besteht aus 121 Einzelbildern in `assets/frames`.
 
+## Version 18: eigener Optima Erklärfilm (10.12.2026)
+- Im Abschnitt System läuft jetzt der eigene Erklärfilm zu MJ OPTIMA (1:26, mit Ton) statt des Films des Herstellers: Bauteile und Aufbaufolge als 3D Film in Blender Cycles, Bordbretter blau mit gelbem NEUMANN, Schilder, Stimme und Ton im Schnitt. Dateien `assets/video/neumann_optima_erklaerfilm.mp4` und `neumann_optima_poster.webp`. Quellen: Bild `../14_Optima_Film/` (2150 Bilder, `BERICHT.md`), Schnitt `../17_Optima_Schnitt/` (`bild_tauschen.sh`, `BERICHT.md`), Stimme Higgsfield Eleven v4.
+- Der alte Abschnitt „Wie ein Gerüst funktioniert“ (Erklärfilm am Altbau, Version 11) ist von der Startseite entfernt, der Optima Film ersetzt ihn. Der alte Film liegt weiter in `../13_Erklaerfilm/`, der Film des Herstellers in `../03_Rohdaten/`. Die Seite Gerüstarten bleibt über die Kachel im Abschnitt 3D erreichbar.
+- Bauteile sind nach den Bildern des Herstellerfilms modelliert, kleine Teile vereinfacht. Kein Ersatz für die Aufbau- und Verwendungsanleitung.
+
 ## Version 17: neuer Imagefilm (10.12.2026)
 - Imagefilm V5 (46 s) ersetzt den alten Film im Abschnitt Film: echtes Drohnenmaterial des Kunden, Start mit dem Siemens Hochhaus und Logo, Zahlen 65 m, 17 Geschosse, 70 t, 35 Lagen, Safety First, am Ende die BG BAU als Schrift (Schulungsfilm auf einer Neumann Baustelle gedreht, ohne Logo). Quelle und Bauanleitung in `../16_Imagefilm_V5/` (`BERICHT.md`), Stimme Higgsfield Eleven v4.
 - Offen beim Kunden: Freigabe der Namen Siemens, Charité und BG BAU.

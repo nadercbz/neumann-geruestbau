@@ -88,7 +88,7 @@ var started=false;
 function startLoads(){if(started)return;started=true;loadTraffic();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(exDone,exDone);else exDone();setTimeout(report,6100);
   (function go(){if(avif===null)return setTimeout(go,10);pump()})()}
 city.onload=function(){cityOk=true;needs=true;exDone()};city.onerror=exDone;city.src='assets/seq/stadt_'+dir+'.webp'+V;
-function loadTraffic(){if(window.NeumannVerkehr&&!reduce){ // lebender Verkehr in der Startansicht
+function loadTraffic(){if(window.NeumannVerkehr&&!reduce&&F.verkehr!==0){ // lebender Verkehr in der Startansicht (frames.js: verkehr:0 schaltet ihn ab)
   fetch('assets/verkehr/verkehr.json'+V).then(function(r){return r.json()}).then(function(j){
     var at=new Image();at.onload=function(){NeumannVerkehr.init(j.data,at,j.atlas);live=true;needs=true;exDone()};at.onerror=exDone;at.src='assets/verkehr/atlas.webp'+V;
   }).catch(exDone);
