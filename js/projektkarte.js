@@ -16,7 +16,7 @@
 
   /* ---------- Daten laden, sobald der Bereich näher kommt ---------- */
   function laden() {
-    var s = document.createElement('script'); s.src = 'js/projektkarte_daten.js?v=1';
+    var s = document.createElement('script'); s.src = 'js/projektkarte_daten.js?v=2';
     s.onload = function () { D = window.NEUMANN_PROJEKTKARTE; if (D) init(); }; document.head.appendChild(s);
   }
   if ('IntersectionObserver' in window) {
