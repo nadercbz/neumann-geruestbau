@@ -9,7 +9,7 @@ var BW = 2.57, LH = 2.0, MAIL = 'info@geruestbau-neumann.de';
 
 /* =================== 2) Foto Vorschau =================== */
 var F = { wrap: $('#f-stage'), cv: $('#f-canvas'), file: $('#f-file'), w: $('#f-w'), h: $('#f-h'), net: $('#f-net'), dl: $('#f-dl'), hint: $('#f-hint') };
-var ctx = F.cv.getContext('2d'), img = null, pts = null, handles = [], example = 'assets/seq/alt_d.webp';
+var ctx = F.cv.getContext('2d'), img = null, pts = null, handles = [], example = 'assets/sicherheit/haus_alt.webp';
 var EX_PTS = [[0.268, 0.168], [0.993, 0.168], [0.993, 0.925], [0.268, 0.925]]; // Fassade im Beispielfoto (Anteile der Bildgröße)
 function loadImage(src, preset) {
   var im = new Image(); im.onload = function () {
