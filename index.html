@@ -79,12 +79,12 @@ requestAnimationFrame(f)})();</script>
     <canvas id="seq" aria-hidden="true"></canvas>
     <div class="stage__shade"></div>
     <div class="stage__grid" aria-hidden="true"><i></i><i></i><i></i></div>
-    <!-- Ambient Video ganz oben: Schnitt aus den Drohnenflügen (Siemens Turm, Berlin, Allee der Kosmonauten), ohne Ton, startet sofort. Beim Scrollen blendet es in die Animation über. Bauen: ../15_Hero_Video/ambient.py -->
+    <!-- Ambient Video ganz oben: Schnitt aus den Drohnenflügen (Siemens Turm, Allee der Kosmonauten), ohne Ton, startet sofort. Beim Scrollen blendet es in die Animation über. Bauen: ../15_Hero_Video/ambient.py -->
     <div class="hv" id="hv" aria-hidden="true">
       <video id="heroVideo" muted playsinline loop autoplay preload="auto" tabindex="-1" disablepictureinpicture disableremoteplayback></video>
       <p class="hv__cap mono" id="hvCap"><span>Im Bild</span><b>Siemens AG, Berlin</b><em>Fluchttreppenturm, 65 m</em></p>
     </div>
-    <script>(function(){var v=document.getElementById('heroVideo');if(!v)return;var c=navigator.connection||{};if(matchMedia('(prefers-reduced-motion:reduce)').matches||c.saveData)return;var m=matchMedia('(max-width:860px)').matches,a=!!v.canPlayType&&v.canPlayType('video/mp4; codecs="av01.0.08M.08"')==='probably',big=innerWidth*Math.min(devicePixelRatio||1,2)>2100;v.muted=true;v.src='assets/hero/ambient_'+(m?'m':(a&&big?'1440':'1080'))+(a?'_av1':'')+'.mp4?v=1'})();</script>
+    <script>(function(){var v=document.getElementById('heroVideo');if(!v)return;var c=navigator.connection||{};if(matchMedia('(prefers-reduced-motion:reduce)').matches||c.saveData)return;var m=matchMedia('(max-width:860px)').matches,a=!!v.canPlayType&&v.canPlayType('video/mp4; codecs="av01.0.08M.08"')==='probably',big=innerWidth*Math.min(devicePixelRatio||1,2)>2100;v.muted=true;v.src='assets/hero/ambient_'+(m?'m':(a&&big?'1440':'1080'))+(a?'_av1':'')+'.mp4?v=2'})();</script>
 
     <div class="hero">
       <p class="mono hero__kicker"><span class="pulse"></span>Gerüstbau für Großprojekte · Berlin und Brandenburg · seit 1990</p>
@@ -546,7 +546,7 @@ requestAnimationFrame(f)})();</script>
 <script src="js/frames.js?v=14"></script>
 <script src="assets/vendor/lenis.min.js"></script>
 <script src="js/verkehr.js?v=11"></script>
-<script src="js/main.js?v=19"></script>
+<script src="js/main.js?v=20"></script>
 <script src="js/sound.js?v=12"></script>
 <script src="js/showroom.js?v=3" defer></script>
 <script src="js/gross.js?v=1" defer></script>

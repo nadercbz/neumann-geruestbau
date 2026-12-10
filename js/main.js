@@ -63,7 +63,7 @@ if(hv&&hv.getAttribute('src')){
   setTimeout(hvOk,3500);
 }else setTimeout(hvOk,0);
 // Bildunterschrift wechselt mit den Einstellungen des Ambient Videos (Zeiten aus ../15_Hero_Video/ambient_titel.json)
-var HV_CAPS=[{"t":0,"a":"Siemens AG, Berlin","b":"Fluchttreppenturm, 65 m"},{"t":6.6,"a":"Berlin","b":"Unser Revier seit 1990"},{"t":11.8,"a":"Allee der Kosmonauten, Berlin","b":"Neubau, rundum eingerüstet"},{"t":17.5,"a":"Allee der Kosmonauten, Berlin","b":"Fassadengerüst über alle Geschosse"},{"t":22.7,"a":"Allee der Kosmonauten, Berlin","b":"Fassadengerüst über alle Geschosse"},{"t":27.9,"a":"Siemens AG, Berlin","b":"Fluchttreppenturm, 65 m"}], hvCap=$('#hvCap'), hvCi=0;
+var HV_CAPS=[{"t":0,"a":"Siemens AG, Berlin","b":"Fluchttreppenturm, 65 m"},{"t":6.6,"a":"Allee der Kosmonauten, Berlin","b":"Neubau, rundum eingerüstet"},{"t":12.3,"a":"Allee der Kosmonauten, Berlin","b":"Fassadengerüst über alle Geschosse"},{"t":17.5,"a":"Siemens AG, Berlin","b":"Fluchttreppenturm, 65 m"}], hvCap=$('#hvCap'), hvCi=0;
 if(hv&&hvCap)hv.addEventListener('timeupdate',function(){var t=hv.currentTime,i=0;for(var k=0;k<HV_CAPS.length;k++)if(t>=HV_CAPS[k].t)i=k;if(i===hvCi)return;hvCi=i;var c=HV_CAPS[i];if(hvCap.querySelector('b').textContent===c.a&&hvCap.querySelector('em').textContent===c.b)return;hvCap.classList.add('is-swap');setTimeout(function(){hvCap.querySelector('b').textContent=c.a;hvCap.querySelector('em').textContent=c.b;hvCap.classList.remove('is-swap')},350)});
 function heroVideo(){
   if(!hvBox)return;var a=clamp(1-(cur-0.006)/0.03,0,1);
