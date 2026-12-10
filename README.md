@@ -3,20 +3,23 @@
 Vorschau der neuen Website für die Neumann Gerüstbau GmbH, Berlin.
 Statische Seite ohne Build: HTML, CSS, JavaScript. Die Scroll-Animation besteht aus 121 Einzelbildern in `assets/frames`.
 
-## Version 19: Scroll Animation über Berlin mit Großgerüst an der Charité (10.12.2026)
+## Version 19: Scroll Animation über Berlin mit Großgerüst an der Charité (10.12.2026, live seit 04:25 Uhr, Commit f3bda9f)
 - Die Scroll Animation zeigt kein Wohnhaus mehr. Start hoch über Berlin mit dem Fernsehturm in der Bildmitte, Sinkflug über die Stadt zum Campus Virchow Klinikum, dort wächst das Gerüst als Großprojekt um den Neubau Herzzentrum der Charité (35 Lagen an jeder Fassade, Sockelbau, zwei Bauaufzüge, gelbes Banner), danach Standzeit, Abbau und Übergabe.
 - Alles in Blender Cycles gerendert, Quelle `../18_Scroll_Berlin/` (`BERICHT.md`, `LIZENZEN.md`): Stadt aus dem amtlichen LoD2 Modell und den amtlichen Luftbildern 2025 (Geoportal Berlin, dl-de/zero-2.0), Neubau nach unserem Gerüststellplan. Die fertige Fassade ist eine Annahme, deshalb steht an jedem Schritt „Visualisierung“. Pläne der Architekten werden nicht gezeigt.
 - Bildfolgen wie bisher (a 150, b 128, d 65, Standbilder), gebaut mit `../12_Interaktiv/ladezeit/seq_bauen.sh` und den Quellen `AN`, `PL`, `BG`, `BGN`, `FG` aus `../18_Scroll_Berlin/render/`.
 - `js/frames.js` steuert jetzt mehr: `levels:35`, `full:107` (Bild, an dem die oberste Lage steht, der Zähler läuft bis dahin auf 35), `z` (Grenzen der Abschnitte auf der Scrollstrecke: Start, Anflug, Aufbau, Standzeit, Abbau), `verkehr:0` (kein Verkehr in der Startansicht), `sndBanner:107`. Ohne diese Felder gelten die alten Werte.
 - Scrollstrecke 840vh (Handy 730vh), damit der Blick über Berlin am Anfang stehen bleibt.
 - Die alte Altbau Sequenz liegt weiter in `../08_Blender/` und in der Git Historie.
+- Live geprüft am 10.12.2026: alle 343 Bilder laden ohne Fehler, Rechner und Handyformat, beide Filme spielen ab. Vorschaufilm der Animation: `../18_Scroll_Berlin/animatic/Neumann_Scroll_Berlin_Vorschau_1080p.mp4`.
+- Hinweis: Das Repo ist durch die Bildfolgen auf rund 1,3 GB gewachsen (GitHub empfiehlt unter 1 GB). Vor dem Umzug auf die echte Domain die Historie verschlanken oder ein frisches Repo nehmen.
+- Offen beim Kunden: Freigabe, dass die Charité als Visualisierung gezeigt wird, und die Namen Siemens, Charité, BG BAU.
 
-## Version 18: eigener Optima Erklärfilm (10.12.2026)
+## Version 18: eigener Optima Erklärfilm (10.12.2026, live seit 02:59 Uhr, Commit 10143bb)
 - Im Abschnitt System läuft jetzt der eigene Erklärfilm zu MJ OPTIMA (1:26, mit Ton) statt des Films des Herstellers: Bauteile und Aufbaufolge als 3D Film in Blender Cycles, Bordbretter blau mit gelbem NEUMANN, Schilder, Stimme und Ton im Schnitt. Dateien `assets/video/neumann_optima_erklaerfilm.mp4` und `neumann_optima_poster.webp`. Quellen: Bild `../14_Optima_Film/` (2150 Bilder, `BERICHT.md`), Schnitt `../17_Optima_Schnitt/` (`bild_tauschen.sh`, `BERICHT.md`), Stimme Higgsfield Eleven v4.
 - Der alte Abschnitt „Wie ein Gerüst funktioniert“ (Erklärfilm am Altbau, Version 11) ist von der Startseite entfernt, der Optima Film ersetzt ihn. Der alte Film liegt weiter in `../13_Erklaerfilm/`, der Film des Herstellers in `../03_Rohdaten/`. Die Seite Gerüstarten bleibt über die Kachel im Abschnitt 3D erreichbar.
 - Bauteile sind nach den Bildern des Herstellerfilms modelliert, kleine Teile vereinfacht. Kein Ersatz für die Aufbau- und Verwendungsanleitung.
 
-## Version 17: neuer Imagefilm (10.12.2026)
+## Version 17: neuer Imagefilm (10.12.2026, live, Commit d384b1a)
 - Imagefilm V5 (46 s) ersetzt den alten Film im Abschnitt Film: echtes Drohnenmaterial des Kunden, Start mit dem Siemens Hochhaus und Logo, Zahlen 65 m, 17 Geschosse, 70 t, 35 Lagen, Safety First, am Ende die BG BAU als Schrift (Schulungsfilm auf einer Neumann Baustelle gedreht, ohne Logo). Quelle und Bauanleitung in `../16_Imagefilm_V5/` (`BERICHT.md`), Stimme Higgsfield Eleven v4.
 - Offen beim Kunden: Freigabe der Namen Siemens, Charité und BG BAU.
 
