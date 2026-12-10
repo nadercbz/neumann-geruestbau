@@ -20,6 +20,7 @@ setTimeout(function(){if(d.classList.contains('is-wait')){d.classList.remove('is
 <link rel="preload" as="image" href="assets/hero/ambient_start_m.webp?v=1" media="(max-width: 860px)" fetchpriority="high">
 <link rel="stylesheet" href="css/style.css?v=23">
 <link rel="stylesheet" href="css/gross.css?v=1">
+<link rel="stylesheet" href="css/karte.css?v=1">
 <script type="importmap">{"imports":{"three":"./assets/vendor/three.module.min.js"}}</script>
 </head>
 <body>
@@ -373,6 +374,38 @@ requestAnimationFrame(f)})();</script>
   </div>
 </section>
 
+<!-- ============ PROJEKTKARTE: Baustellen aus der Projektliste in Berlin und Brandenburg. Daten: js/projektkarte_daten.js, bauen mit ../19_Projektkarte/karte_bauen.py ============ -->
+<section class="pmap" id="karte" aria-label="Projektkarte Berlin und Brandenburg">
+  <header class="sec-head sec-head--row pmap__head">
+    <div>
+      <p class="mono label">Projektkarte</p>
+      <h2 class="split">Berlin und Brandenburg, Baustelle für Baustelle.</h2>
+      <p class="pmap__lead reveal">Jeder Punkt ist eine Baustelle aus unserer Projektliste. Alle Äste beginnen dort, wo unser Material liegt: auf dem Lagerplatz in Marzahn.</p>
+    </div>
+    <dl class="pmap__nums reveal">
+      <div><dd data-pm="baustellen">173</dd><dt class="mono">Baustellen</dt></div>
+      <div><dd data-pm="kunden">107</dd><dt class="mono">Auftraggeber</dt></div>
+      <div><dd data-pm="orte">13</dd><dt class="mono">Städte und Gemeinden</dt></div>
+    </dl>
+  </header>
+  <div class="pmap__stage">
+    <canvas aria-hidden="true"></canvas>
+    <div class="pmap__view" role="group" aria-label="Kartenausschnitt">
+      <button type="button" class="mono" data-view="berlin" aria-pressed="true">Berlin</button>
+      <button type="button" class="mono" data-view="brandenburg" aria-pressed="false">Brandenburg</button>
+    </div>
+    <div class="pmap__tip" hidden></div>
+    <p class="pmap__legende mono" aria-hidden="true"><span><i class="pk pk--punkt"></i>Baustelle</span><span><i class="pk pk--hof"></i>Lager und Büro</span><span><i class="pk pk--ast"></i>Äste schematisch</span></p>
+    <aside class="pmap__panel" aria-label="Auftraggeber und ihre Baustellen">
+      <label class="pmap__search"><span class="mono">Auftraggeber oder Straße suchen</span><input type="search" autocomplete="off" spellcheck="false" placeholder="z. B. Züblin oder Potsdam"></label>
+      <ul class="pmap__kunden" data-lenis-prevent></ul>
+      <p class="pmap__leer mono">Kein Treffer</p>
+    </aside>
+  </div>
+  <p class="pmap__quelle mono">Baustellen aus unserer Projektliste, Stand Dezember 2026 · Private Auftraggeber ohne Namen · Kartendaten © OpenStreetMap Mitwirkende</p>
+  <noscript><p class="pmap__quelle mono">Die Karte braucht JavaScript.</p></noscript>
+</section>
+
 <!-- ============ SYSTEM (3D DRAHTMODELL) ============ -->
 <section class="system" id="system">
  <div class="system__pin">
@@ -550,5 +583,6 @@ requestAnimationFrame(f)})();</script>
 <script src="js/sound.js?v=12"></script>
 <script src="js/showroom.js?v=3" defer></script>
 <script src="js/gross.js?v=1" defer></script>
+<script src="js/projektkarte.js?v=1" defer></script>
 </body>
 </html>

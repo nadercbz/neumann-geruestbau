@@ -1,0 +1,85 @@
+/* Neumann Gerüstbau · Projektkarte (#karte) und Logo Band (Kunden und Partner) */
+
+/* ---------- Projektkarte Berlin und Brandenburg ---------- */
+.pmap{position:relative;background:#0b0c0f;border-top:1px solid var(--line-d)}
+.pmap__head{padding-bottom:clamp(28px,4vw,52px)}
+.pmap__lead{margin-top:22px;max-width:34em;font-size:clamp(15px,1.25vw,18px);line-height:1.55;color:var(--mut-d)}
+.pmap__nums{display:flex;gap:clamp(22px,3.6vw,60px)}
+.pmap__nums dd{font-size:clamp(40px,5vw,78px);font-weight:300;letter-spacing:-.045em;line-height:1;font-variant-numeric:tabular-nums}
+.pmap__nums dt{margin-top:12px;color:var(--mut-d);font-size:10px}
+.pmap__stage{position:relative;height:min(88vh,880px);min-height:540px;border-top:1px solid var(--line-d);border-bottom:1px solid var(--line-d);overflow:hidden}
+.pmap__stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;opacity:0;transition:opacity 1s var(--ease)}
+.pmap.is-bereit .pmap__stage canvas{opacity:1}
+.pmap__view{position:absolute;left:var(--pad);top:18px;z-index:2;display:flex;border:1px solid var(--line-d);background:rgba(11,12,15,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.pmap__view button{height:34px;padding:0 14px;font-size:10px;color:var(--mut-d);border-right:1px solid var(--line-d);transition:background .2s,color .2s}
+.pmap__view button:last-child{border-right:0}
+.pmap__view button:hover{color:#fff}
+.pmap__view button[aria-pressed=true]{background:#fff;color:var(--ink)}
+.pmap__legende{position:absolute;left:176px;bottom:22px;z-index:2;display:flex;flex-wrap:wrap;gap:8px 20px;color:var(--mut-d);font-size:9.5px;pointer-events:none}
+.pmap__legende span{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.pk{display:inline-block;flex:none}
+.pk--punkt{width:8px;height:8px;border-radius:50%;background:var(--blue);box-shadow:0 0 10px rgba(250,206,0,.7)}
+.pk--hof{width:7px;height:7px;margin:0 3px;background:#fff;transform:rotate(45deg);outline:1.5px solid var(--blue);outline-offset:2px}
+.pk--ast{width:24px;height:2px;border-radius:2px;background:rgba(250,206,0,.65)}
+
+.pmap__panel{position:absolute;right:0;top:0;bottom:0;z-index:2;width:min(370px,34vw);display:flex;flex-direction:column;background:linear-gradient(90deg,rgba(11,12,15,.66),rgba(11,12,15,.93) 30%);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-left:1px solid var(--line-d)}
+.pmap__search{display:block;padding:18px 20px 16px;border-bottom:1px solid var(--line-d)}
+.pmap__search span{display:block;margin-bottom:9px;color:var(--mut-d);font-size:9.5px}
+.pmap__search input{width:100%;height:40px;padding:0 12px;background:rgba(255,255,255,.04);border:1px solid var(--line-d);border-radius:0;color:#fff;font:inherit;font-size:14px;-webkit-appearance:none;appearance:none}
+.pmap__search input::placeholder{color:rgba(255,255,255,.38)}
+.pmap__search input:focus{outline:none;border-color:var(--blue)}
+.pmap__kunden{flex:1;min-height:0;list-style:none;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.28) transparent}
+.pmap__kunden>li{border-bottom:1px solid rgba(255,255,255,.07)}
+.pmap__kunden>li>button{display:flex;width:100%;align-items:baseline;justify-content:space-between;gap:14px;padding:11px 20px;text-align:left;font-size:14px;line-height:1.25;color:rgba(255,255,255,.84);transition:background .2s,color .2s}
+.pmap__kunden>li>button sup{flex:none;font-family:var(--mono);font-size:10px;color:var(--mut-d)}
+.pmap__kunden>li>button:hover,.pmap__kunden>li>button:focus-visible{background:rgba(255,255,255,.07);color:#fff;outline-offset:-2px}
+.pmap__kunden>li.is-akt>button{background:var(--blue);color:var(--on-blue)}
+.pmap__kunden>li.is-akt>button sup{color:var(--on-blue)}
+.pmap__orte{list-style:none;padding:6px 20px 12px;background:rgba(250,206,0,.07)}
+.pmap__orte li{padding:7px 0;border-top:1px solid rgba(255,255,255,.09);font-size:13px;line-height:1.35;color:rgba(255,255,255,.86)}
+.pmap__orte li:first-child{border-top:0}
+.pmap__orte em{display:block;margin-top:2px;font-style:normal;font-size:12px;color:var(--blue)}
+.pmap__leer{display:none;padding:18px 20px;color:var(--mut-d)}
+.pmap__kunden.is-leer+.pmap__leer{display:block}
+
+.pmap__tip{position:absolute;left:0;top:0;z-index:3;width:min(290px,78vw);background:#fff;color:var(--ink);pointer-events:none;box-shadow:0 18px 50px rgba(0,0,0,.55)}
+.pmap__tip[hidden]{display:none}
+.pmap__tip img{width:100%;aspect-ratio:16/10;object-fit:cover;background:#d9d8d2}
+.pmap__tipbox{padding:8px 14px 12px}
+.pmap__tipe{padding:8px 0;border-top:1px solid var(--line-l)}
+.pmap__tipe:first-child{border-top:0}
+.pmap__tipe b{display:block;font-weight:600;font-size:14px;line-height:1.2}
+.pmap__tipe span{display:block;margin-top:3px;font-size:12.5px;color:rgba(12,13,16,.72)}
+.pmap__tipe em{display:block;margin-top:2px;font-style:normal;font-size:12.5px}
+.pmap__tip small{display:block;margin-top:6px;font-size:9px;color:var(--mut-l)}
+.pmap__quelle{padding:16px var(--pad) clamp(60px,8vw,110px);color:rgba(255,255,255,.42);font-size:9.5px;line-height:1.8}
+
+@media (max-width:860px){
+  .pmap__head{display:block}
+  .pmap__nums{margin-top:30px}
+  .pmap__stage{height:auto;min-height:0;overflow:visible}
+  .pmap__stage canvas{position:relative;inset:auto;height:min(66vh,560px)}
+  .pmap__legende{position:static;padding:12px var(--pad);border-top:1px solid var(--line-d)}
+  .pmap__panel{position:relative;width:auto;border-left:0;border-top:1px solid var(--line-d);background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+  .pmap__search{padding-left:var(--pad);padding-right:var(--pad)}
+  .pmap__kunden{max-height:44vh}
+  .pmap__kunden>li>button,.pmap__orte{padding-left:var(--pad);padding-right:var(--pad)}
+}
+@media (max-width:760px){.pmap__legende{left:var(--pad)}}
+
+/* ---------- Logo Band: Kunden und Partner, zwei Reihen, laufen langsam gegeneinander ---------- */
+.logos{position:relative;overflow:hidden;background:#1b1d21;color:#fff;padding:clamp(34px,4.6vw,64px) 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.logos__row{display:flex;overflow:hidden}
+.logos__row+.logos__row{margin-top:clamp(30px,4vw,56px)}
+.logos__track{display:flex;flex:none;align-items:center;gap:clamp(48px,6.4vw,104px);padding-right:clamp(48px,6.4vw,104px);animation:logos-lauf var(--dauer,80s) linear infinite}
+.logos__row--rueck .logos__track{animation-direction:reverse}
+.logos:hover .logos__track{animation-play-state:paused}
+.logos__track img{flex:none;height:clamp(30px,3.1vw,46px);width:auto;max-width:none;opacity:.5;transition:opacity .3s}
+.logos__track img:hover{opacity:1}
+@keyframes logos-lauf{to{transform:translateX(-100%)}}
+@media (prefers-reduced-motion:reduce){
+  .logos{-webkit-mask-image:none;mask-image:none}
+  .logos__row{flex-wrap:wrap;justify-content:center}
+  .logos__track{animation:none;flex-wrap:wrap;justify-content:center;row-gap:28px;padding:0 var(--pad)}
+  .logos__track[aria-hidden=true]{display:none}
+}
