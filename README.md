@@ -3,6 +3,13 @@
 Vorschau der neuen Website für die Neumann Gerüstbau GmbH, Berlin.
 Statische Seite ohne Build: HTML, CSS, JavaScript. Die Scroll-Animation besteht aus 121 Einzelbildern in `assets/frames`.
 
+## Version 23: Partner, Sponsoring und Kunden unter Referenzen (11.12.2026)
+- Im Bereich Referenzen steht unter den Baustellenfotos jetzt „Wer mit uns baut.“: 12 Partner, 4 Sponsoring, 43 Kunden. Quelle sind die drei handgeschriebenen Zettel des Kunden (`../03_Rohdaten/Kunde_2026-12-11/`). Durchgestrichenes fehlt, Nova Projekt steht einmal.
+- Bauen mit `../19_Projektkarte/partner_bauen.py` (Listen stehen im Skript, HTML zwischen `PARTNER:START` und `PARTNER:END`, Stil in `css/karte.css`). 20 neue einfarbige Logos in `../19_Projektkarte/logos/`, das laufende Logo Band hat sie auch (62 Logos, `logoband_bauen.py`).
+- Nur als Schrift, weil kein gesichertes Logo da ist: Mobile Bauten Martin, Gelog, Bügler, Jaeck, Heyse, Mark-A. Krüger, Conex, MTN Generalbau, Meyer Hochbau, Nova Projekt, Aleksandar Ilic, Sascha Liebs. Bei MTN Generalbau zeigt die gefundene Seite das Logo von MTN Hochbau, deshalb nicht verwendet.
+- Angenommen: RUX zeigt das Logo von Scafom-rux (rux.de leitet dorthin weiter).
+- Nicht auf den Zetteln, aber weiter auf der Seite: unter anderem Charité, HTW, Tesla, BSR, degewo, Senatsverwaltung für Stadtentwicklung (auf dem Zettel angefangen und durchgestrichen).
+
 ## Version 22: Showroom mit 160 Fotos und Projektliste, größeres Logo (10.12.2026)
 - **Showroom** (Wunsch Nader: alle Projekte, in jeder Kategorie viele): 160 statt 18 Fotos der 18 aktuellen Baustellen, Wohnungsbau 40, Gewerbe 60, Öffentliche Bauten 40, Sport 20. Reihum sortiert, damit oben jede Baustelle einmal vorkommt. Dazu Reiter **Projektliste** mit allen 173 Baustellen (gleiche Daten und gleicher Datenschutz wie die Karte), gelber Punkt öffnet die Fotos, Link zur Karte.
 - **Daten** nur über `../12_Interaktiv/showroom_v22/` ändern: `auswahl.json` (welche Fotos, Kategorie, Ortsteil, später `m` für m² und `j` für Jahr), dann `index_bauen.py`, `gross_bauen.py`, `showroom_bauen.py`. Ergebnis `js/showroom_daten.js` und `assets/img/showroom/` (groß 1800 px, `_k` für Kacheln). Quelle `/Volumes/AI AGENT/TRANSFER/Neumann Baugerüst/Baustellen/` wird nur gelesen. Nach Änderungen Zähler `showroom_daten.js?v=` in `js/showroom.js` erhöhen.
