@@ -9,6 +9,7 @@ Statische Seite ohne Build: HTML, CSS, JavaScript. Die Scroll-Animation besteht 
 - Nur als Schrift, weil kein gesichertes Logo da ist: Mobile Bauten Martin, Gelog, Bügler, Jaeck, Heyse, Mark-A. Krüger, Conex, MTN Generalbau, Meyer Hochbau, Nova Projekt, Aleksandar Ilic, Sascha Liebs. Bei MTN Generalbau zeigt die gefundene Seite das Logo von MTN Hochbau, deshalb nicht verwendet.
 - Angenommen: RUX zeigt das Logo von Scafom-rux (rux.de leitet dorthin weiter).
 - Nicht auf den Zetteln, aber weiter auf der Seite: unter anderem Charité, HTW, Tesla, BSR, degewo, Senatsverwaltung für Stadtentwicklung (auf dem Zettel angefangen und durchgestrichen).
+- **Veröffentlichung hängt:** Am 11.12.2026 brach GitHub Pages den Dateiabgleich (`syncing_files`) mehrfach nach zehn Minuten ab. Wiederholen mit demselben Stand hilft nicht, weil GitHub dieselbe Deployment ID weiterverwendet. Ein neuer Commit bekommt eine frische.
 
 ## Version 22: Showroom mit 160 Fotos und Projektliste, größeres Logo (10.12.2026)
 - **Showroom** (Wunsch Nader: alle Projekte, in jeder Kategorie viele): 160 statt 18 Fotos der 18 aktuellen Baustellen, Wohnungsbau 40, Gewerbe 60, Öffentliche Bauten 40, Sport 20. Reihum sortiert, damit oben jede Baustelle einmal vorkommt. Dazu Reiter **Projektliste** mit allen 173 Baustellen (gleiche Daten und gleicher Datenschutz wie die Karte), gelber Punkt öffnet die Fotos, Link zur Karte.
